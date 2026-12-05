@@ -22,3 +22,20 @@ A static preview of the planned Shopify rebuild, for client review. Open `index.
 6. **Dish descriptions** are written from the photos. Real names, descriptions and prices should come from the Toast menu.
 7. **Service-area zones** on the map are a proposal. Delivery cities and fees are still to be confirmed.
 8. **New service promises** in the catering copy were written for the mockup and need the client's sign-off: "reply within one business day", weekly standing lunches, and setup service.
+
+---
+
+## v3 and v3-dark (Dec 2026)
+- `v3/`: the v3 design (premium two-tone), kept as-is for reference.
+- `v3-dark/`: the updated landing page. It uses the v3 design language on a fully dark page, rebuilt around the client's revenue strategy.
+  - **Homepage order:** hero, six main actions (Order, Rewards, Menus, Catering, What's Happening, App), Menus tabs (Food / Drinks / Happy hour), Pono Rewards, weekly lineup, catering, locations, then Gift cards, Private events and Pono for a Purpose, then App download, FAQ and footer.
+  - **Merch** is no longer on the homepage; it's a footer link.
+  - **Editing:** `python3 v3-dark/build.py` rebuilds the page. Shared parts (head and schema, header, hero, location cards, catering teaser, FAQ, dialog, footer) are pulled from `v3/index.html`. Dark-theme overrides and the new sections are in `v3-dark/assets/dark.css`.
+
+### Still needed from the client for v3-dark
+- Toast Loyalty signup link and the real reward rules. The member card, "Free plate lunch", birthday treat and 680 pts are illustrations.
+- Toast eGift card link
+- App Store and Google Play links
+- Happy hour days, times and specials for each location (marked "Sample specials")
+- The weekly sports and music schedule, and who updates it (marked "Sample schedule")
+- Pono for a Purpose details: how fundraiser nights work and the contact email
