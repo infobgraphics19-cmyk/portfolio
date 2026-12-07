@@ -1,113 +1,39 @@
-/* Pono v3-dark motion layer: entrance reveals + CTA pulses.
-   Everything is gated behind html.anim (added by anim.js) and
-   content is always visible without JS. */
+/* Pono v3-dark motion layer: calm entrances on a few key sections and a
+   soft pulse on the two main order buttons. Content stays visible without JS. */
 
-@media all {
+/* ---------- hero entrance (on load) ---------- */
+html.anim .hero__badge,
+html.anim .hero h1,
+html.anim .hero__lede,
+html.anim .hero__ctas { animation: rise 1.6s cubic-bezier(.22, 1, .36, 1) both; }
+html.anim .hero__badge { animation-delay: .2s; }
+html.anim .hero h1     { animation-delay: .4s; }
+html.anim .hero__lede  { animation-delay: .65s; }
+html.anim .hero__ctas  { animation-delay: .9s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- hero entrance (on load) ---------- */
-  html.anim .hero__badge,
-  html.anim .hero h1,
-  html.anim .hero__lede,
-  html.anim .hero__ctas,
-  html.anim .hero__loc { animation: rise 1.2s cubic-bezier(.16, 1, .3, 1) both; }
-  html.anim .hero__badge { animation-delay: .15s; }
-  html.anim .hero h1     { animation-delay: .28s; }
-  html.anim .hero__lede  { animation-delay: .44s; }
-  html.anim .hero__ctas  { animation-delay: .58s; }
-  html.anim .hero__loc:nth-child(1) { animation-delay: .75s; }
-  html.anim .hero__loc:nth-child(2) { animation-delay: .85s; }
-  html.anim .hero__loc:nth-child(3) { animation-delay: .95s; }
-  html.anim .hero h1 .script { display: inline-block; animation: script-in 1.1s .5s cubic-bezier(.2, .7, .2, 1) both; }
-
-  @keyframes rise { from { opacity: 0; transform: translateY(48px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-  @keyframes script-in { from { opacity: 0; transform: translateY(14px) skewX(-8deg); filter: blur(6px); } }
-
-  /* ---------- scroll reveals ---------- */
-  html.anim .rv {
-    opacity: 0; transform: translateY(60px); filter: blur(6px);
-    transition: opacity 1.1s cubic-bezier(.16, 1, .3, 1), transform 1.1s cubic-bezier(.16, 1, .3, 1), filter 1.1s cubic-bezier(.16, 1, .3, 1);
-    transition-delay: var(--d, 0s);
-  }
-  html.anim .rv--left  { transform: translateX(-70px); }
-  html.anim .rv--right { transform: translateX(70px); }
-  html.anim .rv--zoom  { transform: scale(.85) translateY(40px); }
-  html.anim .rv.is-in  { opacity: 1; transform: none; filter: none; }
-
-  /* kicker line draws in */
-  html.anim .rv .kicker::before, html.anim .rv.kicker::before { transform-origin: left; transform: scaleX(0); transition: transform .7s .25s ease; }
-  html.anim .rv.is-in .kicker::before, html.anim .rv.is-in.kicker::before { transform: none; }
-
-  /* rewards card gently floats once it's in */
-  html.anim .rcard-wrap.is-in .rcard { animation: float 6s 1s ease-in-out infinite; }
-  @keyframes float { 50% { transform: translateY(-10px) rotate(-1deg); } }
-
-  /* app phone floats too */
-  html.anim .app__phone.is-in { animation: float 7s 1.2s ease-in-out infinite; }
-
-  /* rewards progress bar fills */
-  html.anim .rcard__bar > i { transform-origin: left; transition: transform 1.4s .7s cubic-bezier(.2, .7, .2, 1); }
-  html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
-
-  /* ---------- CTA pulse ---------- */
-  /* two expanding lime rings + a soft glow, behind the button */
-  .pulse { position: relative; isolation: isolate; }
-  .pulse::before, .pulse::after {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-    border: 2px solid rgba(178, 210, 51, .9);
-    animation: pulse-ring 2s cubic-bezier(.16, 1, .3, 1) infinite;
-  }
-  .pulse::after { animation-delay: 1s; }
-  @keyframes pulse-ring {
-    0%   { transform: scale(1); opacity: .9; }
-    100% { transform: scale(1.35, 1.7); opacity: 0; }
-  }
-  .pulse--soft::before, .pulse--soft::after { animation-duration: 2.8s; }
-  .pulse--soft::after { animation-delay: 1.4s; }
-  .pulse:hover::before, .pulse:hover::after { animation: none; opacity: 0; }
-
-  /* the button itself breathes and glows */
-  .btn.pulse, .actionbar .pulse { animation: breathe-btn 2s ease-in-out infinite; }
-  @keyframes breathe-btn {
-    0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
-    50%      { transform: scale(1.06); box-shadow: 0 0 28px 4px rgba(178, 210, 51, .45); }
-  }
-  .btn.pulse:hover { animation-play-state: paused; }
-
-  /* the big Order Online tile glows (no scale, so it stays aligned with the grid) */
-  .action--primary.pulse { animation: glow-tile 2.2s ease-in-out infinite; }
-  .action--primary.pulse::before, .action--primary.pulse::after { border-width: 2px; }
-  @keyframes glow-tile {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
-    50%      { box-shadow: 0 0 40px 6px rgba(178, 210, 51, .4); }
-  }
-  .action--primary.pulse::before, .action--primary.pulse::after { animation-name: pulse-tile; }
-  @keyframes pulse-tile { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.12, 1.18); opacity: 0; } }
-
-  /* shine sweep across the main buttons (a background layer, combined with breathing) */
-  .shine {
-    background-image: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .65) 50%, transparent 65%);
-    background-size: 250% 100%; background-repeat: no-repeat; background-position: 160% 0;
-  }
-  .btn.pulse.shine { animation: breathe-btn 2s ease-in-out infinite, shine 3.5s 1s ease-in-out infinite; }
-  @keyframes shine { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
-
-  /* arrow nudge on the primary tile */
-  .action--primary .action__go .i { animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateX(5px); } }
-
-  /* live status dot breathes */
-  .status.is-open::before { animation: breathe 2s ease-in-out infinite; }
-  @keyframes breathe { 50% { opacity: .35; } }
-
-  /* hover lift on cards */
-  .action, .dish, .spot, .way, .gig { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s, border-color .35s, background .35s; }
-  .action:hover, .dish:hover, .way:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, .9); }
-  .spot:hover { transform: translateY(-4px); }
-  .gig:hover { transform: translateX(4px); }
-  .dish__img img, .way__media img, .spot__photo img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-  .dish:hover .dish__img img, .way:hover .way__media img, .spot:hover .spot__photo img { transform: scale(1.06); }
-
-  /* sticky header gains depth after scrolling */
-  .header { transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
-  html.scrolled .header { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .9); }
+/* ---------- scroll reveals (selected sections only) ---------- */
+html.anim .rv {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--d, 0s);
 }
+html.anim .rv.is-in { opacity: 1; transform: none; }
+
+/* rewards progress bar fills once */
+html.anim .rcard__bar > i { transform-origin: left; transition: transform 2s .8s cubic-bezier(.22, 1, .36, 1); }
+html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
+
+/* ---------- CTA pulse: soft glow that stays close to the button ---------- */
+.pulse { animation: pulse-glow 3.6s ease-in-out infinite; }
+.pulse:hover { animation: none; }
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
+  50%      { box-shadow: 0 0 0 5px rgba(178, 210, 51, .22), 0 0 18px rgba(178, 210, 51, .28); }
+}
+
+/* card hover lift (hover only, no autoplay) */
+.action, .dish, .spot, .way { transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s, border-color .4s, background .4s; }
+.action:hover, .dish:hover, .way:hover { transform: translateY(-4px); }
+.dish__img img, .way__media img, .spot__photo img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.dish:hover .dish__img img, .way:hover .way__media img, .spot:hover .spot__photo img { transform: scale(1.04); }
