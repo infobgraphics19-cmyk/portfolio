@@ -72,11 +72,16 @@ hero = hero.replace('<a class="btn btn--glass btn--lg" href="#spots">Find your P
                     f'<a class="btn btn--glass btn--lg" href="#rewards">{I["star"]}<span>Join Pono Rewards</span></a>')
 
 spots = cut('<section class="spots-wrap"', '<section class="proof"')
-proof = cut('<section class="proof"', '<section class="section section--sand" id="menu">')
+spots = spots.replace('<section class="spots-wrap" id="spots"', '<section class="spots-wrap bg-deep" id="order"')
+spots = spots.replace('<p class="kicker">Two spots · One Pono</p>', '<p class="kicker">Order online · Pickup or delivery</p>')
+spots = spots.replace('Pick your <span class="script">spot</span>', 'Order direct from <span class="script">your Pono</span>')
+spots = spots.replace('Same ono food, two different hangs. Downtown has the bar and the stage. Capitola has the patio and the taps.', 'Pick your kitchen and order straight through Toast. Ordering direct costs less than the delivery apps, earns Pono Rewards and keeps the money local.')
+proof_v3 = cut('<section class="proof"', '<section class="section section--sand" id="menu">')
+proof = proof_v3.replace('<section class="proof"', '<section class="proof bg-soft"')
 favs = cut('    <div class="favs">', '  </div>\n</section>\n\n<section class="story">')
 feature = cut('      <article class="flyer flyer--feature">', '      <article class="flyer">')
-cater = cut('<section class="cater-teaser">', '<section class="section" id="shop">')
-faq = cut('<section class="section section--sand faq"', '</main>')
+cater = cut('<section class="cater-teaser">', '<section class="section" id="shop">').replace('<section class="cater-teaser">', '<section class="cater-teaser bg-soft" id="catering">')
+faq = cut('<section class="section section--sand faq"', '</main>').replace('section section--sand faq', 'section faq bg-deep')
 rest = V3[V3.index('<dialog class="order-dialog"'):]
 
 rest = rest.replace('          <li><a href="../catering.html">Catering</a></li>\n',
@@ -99,16 +104,16 @@ def action(href, icon, title, sub, go, primary=False, extra=""):
             f'        <span class="action__go">{go} {I["arrow"]}</span>\n'
             f'      </a>\n')
 
-actions = f"""<section class="actions" aria-label="What would you like to do?">
+actions = f"""<section class="actions bg-soft" aria-label="What would you like to do?">
   <div class="wrap">
     <h2 class="sr-only">What would you like to do?</h2>
     <div class="actions__grid">
-{action("https://ponohawaiiangrill.com/pages/order-online", "bag", "Order Online", "Pickup or delivery, direct through Toast", "Order now", True, " data-order")}{action("#rewards", "star", "Earn Pono Rewards", "Earn points. Unlock rewards.", "Join free")}{action("#menus", "menu", "Explore Our Menus", "Food, cocktails &amp; happy hour", "See menus")}{action("../catering.html", "people", "Order Catering", "From office lunches to celebrations", "Plan catering")}{action("#happening", "music", "What's Happening", "Live sports, music &amp; events", "This week")}{action("#app", "phone", "Download Our App", "Order, earn &amp; redeem", "Get the app")}    </div>
+{action("#order", "bag", "Order Online", "Pickup or delivery, direct through Toast", "Order now", True)}{action("#rewards", "star", "Earn Pono Rewards", "Earn points. Unlock rewards.", "Join free")}{action("#menus", "menu", "Explore Our Menus", "Food, cocktails &amp; happy hour", "See menus")}{action("#catering", "people", "Order Catering", "From office lunches to celebrations", "Plan catering")}{action("#happening", "music", "What's Happening", "Live sports, music &amp; events", "This week")}{action("#app", "phone", "Download Our App", "Order, earn &amp; redeem", "Get the app")}    </div>
   </div>
 </section>
 """
 
-rewards = f"""<section class="section" id="rewards">
+rewards = f"""<section class="section bg-soft" id="rewards">
   <div class="wrap rewards">
     <div>
       <p class="kicker">Pono Rewards</p>
@@ -145,7 +150,7 @@ drinks = [
 drink_html = "".join(f"""        <article class="drink"><img src="{CDN}{f}?width=800" alt="" loading="lazy"><div class="drink__body"><h3>{t}</h3><p>{d}</p><small>{w}</small></div></article>
 """ for f, t, d, w in drinks)
 
-menus = f"""<section class="section section--sand" id="menus">
+menus = f"""<section class="section bg-deep" id="menus">
   <div class="wrap">
     <div class="shead">
       <div><p class="kicker">Food · Drinks · Happy hour</p><h2>Explore our <span class="script">menus</span></h2></div>
@@ -194,7 +199,7 @@ gig_html = "".join(f"""        <li class="gig"><span class="gig__day"><small>{d}
 """ for d, t, s, w, m in gigs)
 gig_html = gig_html.replace('<b><svg class="i"', '<b style="display:grid;place-items:center;font-size:1rem;margin-top:4px"><svg class="i"')
 
-happening = f"""<section class="section section--ink" id="happening">
+happening = f"""<section class="section section--ink bg-deep" id="happening">
   <div class="wrap">
     <div class="shead">
       <div><p class="kicker">Live sports · Music · Events</p><h2>What's happening <span class="script">this week</span></h2></div>
@@ -211,7 +216,7 @@ happening = f"""<section class="section section--ink" id="happening">
 </section>
 """
 
-ways = f"""<section class="section" id="gift-cards">
+ways = f"""<section class="section bg-deep" id="gift-cards">
   <div class="wrap">
     <div class="shead">
       <div><p class="kicker">More ways to Pono</p><h2>Give, gather <span class="script">&amp; give back</span></h2></div>
@@ -235,9 +240,9 @@ ways = f"""<section class="section" id="gift-cards">
 </section>
 """
 
-app = f"""<section class="app" id="app">
+app = f"""<section class="app bg-soft" id="app">
   <div class="wrap app__grid">
-    <div style="padding-bottom:clamp(64px,8vw,110px)">
+    <div>
       <p class="kicker">The Pono app</p>
       <h2>Order, earn <span class="script">&amp; redeem</span></h2>
       <p class="lede">Skip the line, reorder your usual in two taps, and keep track of your Pono Rewards in one place.</p>
@@ -286,8 +291,16 @@ tabs_js = """<script>
 </script>
 """
 
-main = ("<main id=\"main\">\n\n" + hero + actions + "\n" + proof + menus + "\n" + rewards + "\n" + happening + "\n"
-        + cater + spots + ways + "\n" + app + "\n" + faq + "</main>\n")
+main = ("<main id=\"main\">\n\n" + hero + actions + "\n"
+        + spots            # 1 Order Online (location-specific ordering)
+        + rewards + "\n"   # 2 Earn Pono Rewards
+        + menus + "\n"     # 3 Explore our menus (food, cocktails, happy hour)
+        + cater            # 4 Order catering
+        + happening + "\n" # 5 What's happening
+        + app + "\n"       # 6 Download our app
+        + ways + "\n"      # gift cards, private events, Pono for a Purpose
+        + proof            # 15 years / voted best (moved out of the first fold)
+        + faq + "</main>\n")
 
 html = head + "</head>\n" + top + main + actionbar + rest
 html = html.replace("</body>", tabs_js + "</body>")
