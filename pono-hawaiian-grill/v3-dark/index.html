@@ -44,13 +44,18 @@ html.anim .rv.is-in { opacity: 1; transform: none; }
 html.anim .rcard__bar > i { transform-origin: left; transition: transform 2s .8s cubic-bezier(.22, 1, .36, 1); }
 html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
 
-/* ---------- CTA pulse: soft glow that stays close to the button ---------- */
-.pulse { animation: pulse-glow 3.6s ease-in-out infinite; }
+/* ---------- CTA pulse: a lime ring that ripples out and fades ----------
+   Spread is capped at 10px and the gaps around both buttons are widened
+   so the ring never touches neighbouring elements. */
+.pulse { animation: pulse-ring 2.8s cubic-bezier(.22, 1, .36, 1) infinite; }
 .pulse:hover { animation: none; }
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
-  50%      { box-shadow: 0 0 0 5px rgba(178, 210, 51, .22), 0 0 18px rgba(178, 210, 51, .28); }
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(178, 210, 51, .9); }
+  70%  { box-shadow: 0 0 0 10px rgba(178, 210, 51, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
 }
+.hero__ctas { gap: 24px; }
+.header__actions { gap: 18px; }
 
 /* card hover lift (hover only, no autoplay) */
 .action, .dish, .spot, .way { transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s, border-color .4s, background .4s; }
