@@ -1,6 +1,5 @@
 /* Pono v3-dark motion layer: scroll reveals, CTA pulses, count-ups. */
 (function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.documentElement;
 
   /* CTA pulses: header order button, hero primary, actionbar order, primary action tile */
@@ -16,7 +15,7 @@
   function onScroll() { root.classList.toggle("scrolled", window.scrollY > 40); }
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  if (reduce || !("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window)) return;
   root.classList.add("anim");
 
   /* [selector, variant, stagger children?] */

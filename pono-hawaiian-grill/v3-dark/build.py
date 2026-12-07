@@ -54,7 +54,7 @@ PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6
 # ------------------------------------------------------------------ shared parts from v3
 head = V3[:V3.index("</head>")]
 head = head.replace('<link rel="stylesheet" href="assets/styles.css">',
-                    '<link rel="stylesheet" href="assets/styles.css">\n<link rel="stylesheet" href="assets/dark.css">\n<link rel="stylesheet" href="assets/anim.css">')
+                    '<link rel="stylesheet" href="assets/styles.css">\n<link rel="stylesheet" href="assets/dark.css">\n<style id="pono-anim">\n' + (HERE / "assets/anim.css").read_text() + '</style>')
 head = head.replace('<meta name="description" content="Maui-style poke, plate lunches &amp; craft beer at two Santa Cruz County spots: Downtown (120 Union St) and Capitola (3744 Capitola Rd). Order direct.">',
                     '<meta name="description" content="Order Maui-style poke and plate lunches direct from Pono Hawaiian Grill in Downtown Santa Cruz and Capitola. Earn Pono Rewards, see happy hour, live music and sports, and book catering.">')
 
@@ -303,6 +303,6 @@ main = ("<main id=\"main\">\n\n" + hero + actions + "\n"
         + faq + "</main>\n")
 
 html = head + "</head>\n" + top + main + actionbar + rest
-html = html.replace("</body>", tabs_js + '<script src="assets/anim.js" defer></script>\n' + "</body>")
+html = html.replace("</body>", tabs_js + "<script>\n" + (HERE / "assets/anim.js").read_text() + "</script>\n" + "</body>")
 (HERE / "index.html").write_text(html)
 print("wrote", HERE / "index.html", len(html), "bytes")

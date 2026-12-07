@@ -1,8 +1,8 @@
 /* Pono v3-dark motion layer: entrance reveals + CTA pulses.
    Everything is gated behind html.anim (added by anim.js) and
-   prefers-reduced-motion, so content is always visible without JS. */
+   content is always visible without JS. */
 
-@media (prefers-reduced-motion: no-preference) {
+@media all {
 
   /* ---------- hero entrance (on load) ---------- */
   html.anim .hero__badge,
