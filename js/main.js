@@ -5,57 +5,94 @@
                Leave empty to load a live screenshot of the site automatically.
    ========================================================================== */
 const PROJECTS = [
-  {
-    title: "Bazayan & Co.",
-    url: "https://bazayan.ch/",
-    platform: "",
-    region: "Pharma APIs · Switzerland",
-    description: "Website for a Swiss supplier of CEP-certified veterinary and human APIs, with an API portfolio, excipients and quotation requests.",
-    stack: ["API portfolio", "Quote requests", "Responsive"],
-    image: "images/bazayan.webp",
-    colors: ["#0f3d34", "#2f6f5f"],
-  },
-  {
-    title: "Jafferji Developers",
-    url: "https://jafferjidevelopers.co.tz/",
-    platform: "",
-    region: "Real estate · Tanzania",
-    description: "Website for a Dar es Salaam property developer, showcasing premium residences like Jafferji Arise and Regal Skyline with enquiry flows.",
-    stack: ["Project showcase", "Enquiry forms", "WhatsApp chat"],
-    image: "images/jafferji.webp",
-    colors: ["#8a6a2a", "#d8c49a"],
-  },
-  {
-    title: "Swanya Pharmaceuticals",
-    url: "https://swanyapharma.com/",
-    platform: "",
-    region: "Pharma manufacturing · India",
-    description: "Website for a sterile liquid manufacturer in Baddi, presenting its Form-Fill-Seal facility, products and contract manufacturing.",
-    stack: ["Product catalogue", "Quote requests", "WhatsApp chat"],
-    image: "images/swanya.webp",
-    colors: ["#0b2a4a", "#1f7fc8"],
-  },
-  {
-    title: "Python Bull Consultancy",
-    url: "https://www.pythonbull.com/",
-    platform: "",
-    region: "Brand consultancy",
+  { title: "Python Bull Consultancy", url: "https://www.pythonbull.com/", platform: "", region: "Brand consultancy",
     description: "Cinematic website for a brand-growth consultancy covering branding, visual production, digital marketing and outdoor media.",
-    stack: ["Video hero", "Service pages", "Editorial design"],
-    image: "images/pythonbull.webp",
-    colors: ["#3d5a52", "#a8532f"],
-  },
-  {
-    title: "Tarmal Steel",
-    url: "http://tarmalsteel.com/",
-    platform: "",
-    region: "Steel industry",
-    description: "Corporate website for a steel company, presenting its products and services with clear enquiry paths.",
-    stack: ["Corporate site", "Responsive", "Enquiry forms"],
-    image: "",
-    colors: ["#2b3442", "#5d6b80"],
-  },
+    stack: ["Video hero", "Service pages", "Editorial design"], image: "images/pythonbull.webp", colors: ["#3d5a52", "#a8532f"] },
+  { title: "Swanya Pharmaceuticals", url: "https://swanyapharma.com/", platform: "", region: "Pharma manufacturing · India",
+    description: "Website for a sterile liquid manufacturer in Baddi, presenting its Form-Fill-Seal facility, products and contract manufacturing.",
+    stack: ["Product catalogue", "Quote requests", "WhatsApp chat"], image: "images/swanya.webp", colors: ["#0b2a4a", "#1f7fc8"] },
+  { title: "Jafferji Developers", url: "https://jafferjidevelopers.co.tz/", platform: "", region: "Real estate · Tanzania",
+    description: "Website for a Dar es Salaam property developer, showcasing premium residences like Jafferji Arise and Regal Skyline with enquiry flows.",
+    stack: ["Project showcase", "Enquiry forms", "WhatsApp chat"], image: "images/jafferji.webp", colors: ["#8a6a2a", "#d8c49a"] },
+  { title: "Pangiwinkel", url: "https://pangiwinkel.nl/", platform: "wordpress", region: "Multi-vendor marketplace",
+    description: "Amazon-style marketplace where sellers register, list and manage products, with search and filters, secure payments, order tracking and vendor dashboards.",
+    stack: ["WooCommerce", "WCFM multi-vendor", "Payments"], image: "images/pangiwinkel.webp", colors: ["#f2a516", "#c0392b"] },
+  { title: "House of Sarabella", url: "https://houseofsarabella.com/", platform: "shopify", region: "Candles & fragrance",
+    description: "Elegant Shopify store for scented candle collections, with rich imagery, scent categories, product filtering, variants and an optimised checkout.",
+    stack: ["Shopify", "Product filters", "Variants"], image: "images/houseofsarabella.webp", colors: ["#e9c46a", "#c9a227"] },
 ];
+
+/* MORE_SITES: extra websites that appear only in the "All websites" grid (same fields as PROJECTS).
+   PROJECTS above are the featured slider; the grid shows PROJECTS followed by MORE_SITES. */
+const MORE_SITES = [
+  { title: "Bazayan & Co.", url: "https://bazayan.ch/", platform: "", region: "Pharma APIs · Switzerland",
+    description: "Website for a Swiss supplier of CEP-certified veterinary and human APIs, with an API portfolio, excipients and quotation requests.",
+    stack: ["API portfolio", "Quote requests"], image: "images/bazayan.webp", colors: ["#0f3d34", "#2f6f5f"] },
+  { title: "Medville", url: "https://medville.ellomed.com/", platform: "wordpress", region: "Healthcare clinic",
+    description: "Built from a Figma design with WordPress and Elementor, with a custom appointment-booking widget integrated from the Ellomed platform (SvelteKit + Python).",
+    stack: ["Elementor", "Figma to WordPress", "Booking widget"], image: "images/medville.webp", colors: ["#2e8b57", "#a8d5ba"] },
+  { title: "Seerat Migration", url: "https://seeratmigration.com/", platform: "wordpress", region: "Visa consultancy",
+    description: "Pixel-perfect WordPress + Elementor build from Figma for a study and migration consultancy, with interactive sections and consultation forms.",
+    stack: ["Elementor", "Figma to WordPress", "Lead forms"], image: "images/seerat.webp", colors: ["#1b2a6b", "#f59e0b"] },
+  { title: "Elixir Engineering", url: "https://elixirengg.com/", platform: "wordpress", region: "Fire & safety engineering",
+    description: "Fast, responsive Elementor website for a fire-fighting and technical facility management company, highlighting services, certifications and projects.",
+    stack: ["Elementor", "Performance", "Service pages"], image: "images/elixir.webp", colors: ["#7f1d1d", "#ef4444"] },
+  { title: "Panchnada", url: "", platform: "opencart", region: "Ayurvedic eCommerce",
+    description: "Complete OpenCart store with a custom front end in HTML, CSS, Twig and Bootstrap: product listings, cart and checkout, order management and payments.",
+    stack: ["OpenCart", "Twig", "Bootstrap"], image: "images/panchnada.webp", colors: ["#7f1d1d", "#d97706"] },
+  { title: "Webincline", url: "https://webincline.com/", platform: "wix", region: "Digital marketing agency",
+    description: "Custom Wix website with bespoke icons and promotional banners, built fully responsive for a digital marketing company.",
+    stack: ["Wix", "Custom icons", "Responsive"], image: "images/webincline.webp", colors: ["#111827", "#4f46e5"] },
+  { title: "Yalla Renovation", url: "https://yallarenovation.com/", platform: "wix", region: "Home renovation",
+    description: "Moved a renovation company from Shopify to Wix so the team can update projects and content themselves, with better performance.",
+    stack: ["Shopify → Wix", "CMS", "Gallery"], image: "images/yalla.webp", colors: ["#4c1d95", "#a855f7"] },
+  { title: "Wheel Movers", url: "https://wheelmovers.com/", platform: "wix", region: "Automotive parts manufacturer",
+    description: "Brand identity, logo and website for an automotive components manufacturer, showcasing catalogues, capabilities and quality standards.",
+    stack: ["Branding", "Logo design", "Catalogues"], image: "images/wheelmovers.webp", colors: ["#7c2d12", "#ea580c"] },
+  { title: "Russian Biotech", url: "https://russian-biotech.com/", platform: "wix", region: "Healthcare products",
+    description: "Secure Wix website for medical products with a custom authentication system that verifies products by unique code.",
+    stack: ["Wix", "Product verification", "Multilingual"], image: "images/russianbiotech.webp", colors: ["#5b21b6", "#c4b5fd"] },
+  { title: "RSK Fragrance", url: "https://rskfragrance.com/", platform: "shopify", region: "Perfume store",
+    description: "Shopify store for multiple perfume brands with scent categories, product filtering, variants and an optimised checkout.",
+    stack: ["Shopify", "Collections", "Filters"], image: "images/rskfragrance.webp", colors: ["#1e1b4b", "#c9a227"] },
+  { title: "Fiorio Salon", url: "https://www.fioriosalon.com/", platform: "wordpress", region: "Beauty salon",
+    description: "WordPress website for a beauty salon with services, gallery, blog and online appointment booking.",
+    stack: ["WordPress", "Appointments"], image: "images/fiorio.webp", colors: ["#3f3f46", "#a8a29e"] },
+  { title: "G S Jimmi", url: "https://www.gsjimmi.com/", platform: "wordpress", region: "Music composer",
+    description: "Portfolio website for a music composer, presenting his projects and how to get in touch.",
+    stack: ["WordPress", "Portfolio"], image: "images/gsjimmi.webp", colors: ["#1f2937", "#6b7280"] },
+  { title: "Buildwell Builders", url: "https://www.buildwellbuilders.com/", platform: "wordpress", region: "Construction · since 1981",
+    description: "Website for a builder with four decades of history, presenting the company, services and projects.",
+    stack: ["WordPress", "Company profile"], image: "images/buildwell.webp", colors: ["#1e3a5f", "#64748b"] },
+  { title: "Tarmal Steel", url: "http://tarmalsteel.com/", platform: "", region: "Steel industry",
+    description: "Corporate website for a steel company, presenting its products and services with clear enquiry paths.",
+    stack: ["Corporate site", "Enquiry forms"], image: "", colors: ["#2b3442", "#5d6b80"] },
+  { title: "Trumould", url: "https://www.trumould.com/", platform: "wordpress", region: "Business website",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#334155", "#64748b"] },
+  { title: "Bharat Logic", url: "https://www.bharatlogic.com/", platform: "wordpress", region: "Business website",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#1e3a8a", "#3b82f6"] },
+  { title: "The Barna", url: "https://www.thebarna.co/", platform: "wordpress", region: "Business website",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#3f2a1d", "#a16207"] },
+  { title: "Carpetland", url: "https://www.carpetlandme.com/", platform: "wordpress", region: "Flooring & carpets",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#4a1d1d", "#b45309"] },
+  { title: "Haffizji", url: "https://www.haffizji.com/", platform: "wordpress", region: "Business website",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#14532d", "#65a30d"] },
+  { title: "Beauty Baskets", url: "https://www.beautybaskets.in/", platform: "wordpress", region: "Beauty products",
+    description: "WordPress website.",
+    stack: ["WordPress"], image: "", colors: ["#831843", "#f472b6"] },
+];
+
+/* The "Responsive" section: which project to show, and an optional screenshot per device.
+   A device with no screenshot shows the live website, rendered at that device's real width and scaled to fit. */
+const SHOWCASE = {
+  project: "Swanya Pharmaceuticals", // title from PROJECTS or MORE_SITES
+  screens: { desktop: "images/swanya.webp", tablet: "", mobile: "" },
+};
 
 /* Contact form: submissions are emailed to CONTACT_EMAIL through FormSubmit (formsubmit.co).
    The very first submission sends an activation email to that inbox; click "Activate Form" once
@@ -63,9 +100,38 @@ const PROJECTS = [
 const CONTACT_EMAIL = "infobgraphics19@gmail.com";
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
+/* ==========================================================================
+   REDESIGNS — before/after comparisons.
+   Add your real screenshots as `before` and `after` (e.g. "images/client-before.jpg")
+   and they replace the illustrated mockups. Same size images work best (1600×940).
+   ========================================================================== */
+const REDESIGNS = [
+  {
+    title: "Example: Café website", url: "https://example.com", platform: "WordPress",
+    before: "", after: "",
+    brand: "Northbean", oldHeadline: "Welcome to Northbean Coffee!!!", headline: "Coffee worth waking up for.",
+    kicker: "Roasted in small batches", colors: ["#9a5a32", "#e2b07a"], paper: "#f6efe6", ink: "#24160d",
+    notes: ["Mobile-first layout", "Online ordering", "Faster page loads", "Clear call to action"],
+  },
+  {
+    title: "Example: Fashion store", url: "https://example.com", platform: "Shopify",
+    before: "", after: "",
+    brand: "Maison Vale", oldHeadline: "WELCOME TO OUR ONLINE SHOP", headline: "Wear the season.",
+    kicker: "Autumn collection", colors: ["#33415f", "#9aa9cc"], paper: "#eef1f7", ink: "#141a2a",
+    notes: ["Shopify 2.0 theme", "Product filters", "One-page checkout", "Instagram feed"],
+  },
+  {
+    title: "Example: Clinic website", url: "https://example.com", platform: "Wix",
+    before: "", after: "",
+    brand: "Clearwell", oldHeadline: "Welcome To Clearwell Clinic Home Page", headline: "Care that fits your schedule.",
+    kicker: "Book online in 60 seconds", colors: ["#0f766e", "#7ee0d0"], paper: "#eefaf7", ink: "#0b2a27",
+    notes: ["Online booking", "Doctor profiles", "Multilingual", "Accessible design"],
+  },
+];
+
 /* ========================================================================== */
 
-const PLATFORM_LABEL = { wordpress: "WordPress", shopify: "Shopify", wix: "Wix" };
+const PLATFORM_LABEL = { wordpress: "WordPress", shopify: "Shopify", wix: "Wix", opencart: "OpenCart" };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const domainOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
 const $ = (s, root = document) => root.querySelector(s);
@@ -92,40 +158,148 @@ function loadShot(img) {
   attempt();
 }
 
-function renderProjects() {
-  const outro = $(".work-outro");
-  const html = PROJECTS.map((p, i) => {
-    const domain = domainOf(p.url);
-    const [c1, c2] = p.colors || ["#222", "#444"];
-    const shot = p.image
-      ? `<img class="shot is-loaded" src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}">`
-      : `<img class="shot" data-shot="${esc(shotUrl(p.url, 1440, 945))}" data-w="1440" alt="Screenshot of ${esc(p.title)}">`;
+const coverHTML = (p, w = 1440, h = 945) => {
+  const [c1, c2] = p.colors || ["#222", "#444"];
+  const art = `<div class="project-art" style="--c1:${esc(c1)};--c2:${esc(c2)}"><strong>${esc(p.title)}</strong><em>${esc(domainOf(p.url))}</em></div>`;
+  const img = p.image
+    ? `<img class="shot is-loaded" src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}">`
+    : `<img class="shot" data-shot="${esc(shotUrl(p.url, w, h))}" data-w="${w}" alt="Screenshot of ${esc(p.title)}">`;
+  return art + img;
+};
+
+/* Featured slider: autoplays every few seconds. The incoming screenshot drops in as vertical "blinds"
+   from alternating directions while the old one sinks back and blurs; arrows, thumbnails, swipe and keys work too. */
+const SLIDE_MS = 3600;
+function setupSlider() {
+  const items = PROJECTS.filter((p) => p.featured !== false);
+  const imgs = $("#sl-imgs"), thumbs = $("#sl-thumbs"), info = $(".sl-info"), media = $(".sl-media"), big = $("#sl-big"), G = window.gsap;
+  if (!imgs || !items.length) return;
+  const pad = (n) => String(n).padStart(2, "0");
+  $("#sl-total").textContent = pad(items.length);
+  imgs.innerHTML = items.map((p, i) => `<div class="sl-slide" data-i="${i}"><div class="sl-cover">${coverHTML(p)}</div></div>`).join("");
+  thumbs.innerHTML = items.map((p, i) => `
+    <button class="sl-thumb" type="button" role="tab" data-i="${i}" aria-label="Show ${esc(p.title)}">
+      <span class="sl-thumb-img">${coverHTML(p, 640, 420)}</span>
+      <span class="sl-thumb-t mono">${pad(i + 1)} ${esc(p.title)}</span>
+      <i class="sl-bar"><b></b></i>
+    </button>`).join("");
+  $$("img[data-shot]", imgs).forEach(loadShot);
+  $$("img[data-shot]", thumbs).forEach(loadShot);
+
+  const slides = $$(".sl-slide", imgs), tbs = $$(".sl-thumb", thumbs);
+  let cur = -1, bar = null, visible = false, hovering = false, busy = false;
+  const fill = (p, i) => {
+    $("#sl-meta").textContent = `${pad(i + 1)} / ${pad(items.length)} — ${p.region || ""}`;
+    $("#sl-title").textContent = p.title;
+    $("#sl-desc").textContent = p.description || "";
     const tag = p.platform ? `<li class="platform ${esc(p.platform)}">${esc(PLATFORM_LABEL[p.platform] || p.platform)}</li>` : "";
-    return `
-      <article class="project" data-platform="${esc(p.platform)}">
-        <a class="project-media" href="${esc(p.url)}" target="_blank" rel="noopener" data-cursor="view" aria-label="Visit ${esc(p.title)} (opens in a new tab)">
-          <div class="browser"><i></i><i></i><i></i><span>${esc(domain)}</span></div>
-          <div class="project-inner">
-            <div class="project-art" style="--c1:${esc(c1)};--c2:${esc(c2)}"><strong>${esc(p.title)}</strong><em>${esc(domain)}</em><div class="skel"><b></b><b></b><b></b></div></div>
-            ${shot}
-          </div>
-        </a>
-        <div class="project-meta">
-          <div>
-            <span class="project-idx">${String(i + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")} — ${esc(p.region || "")}</span>
-            <h3>${esc(p.title)}</h3>
-            <p>${esc(p.description)}</p>
-            <ul class="project-tags">
-              ${tag}
-              ${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}
-            </ul>
-          </div>
-          <a class="project-visit" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Open ${esc(domain)}" data-magnetic>↗</a>
-        </div>
-      </article>`;
+    $("#sl-tags").innerHTML = tag + (p.stack || []).map((t) => `<li>${esc(t)}</li>`).join("");
+    $("#sl-url").textContent = domainOf(p.url);
+    const v = $("#sl-visit"); v.href = p.url; $("span", v).textContent = `Visit ${domainOf(p.url)} ↗`;
+  };
+  const autoplay = () => {
+    bar?.kill();
+    if (!G) return;
+    bar = G.fromTo($(".sl-bar b", tbs[cur]), { scaleX: 0 }, { scaleX: 1, duration: SLIDE_MS / 1000, ease: "none", onComplete: () => go(cur + 1, 1) });
+    if (!visible || hovering) bar.pause();
+  };
+  // vertical strips that each show their slice of the incoming screenshot
+  const blinds = (src, n) => {
+    const W = media.clientWidth, box = document.createElement("div");
+    box.className = "sl-blinds";
+    for (let k = 0; k < n; k++) {
+      const x = Math.floor((k * W) / n), w = Math.ceil(W / n) + 1;
+      box.insertAdjacentHTML("beforeend", `<i style="left:${x}px;width:${w}px"><b style="left:${-x}px;width:${W}px;background-image:url('${src}')"></b></i>`);
+    }
+    imgs.appendChild(box);
+    return box;
+  };
+  function go(i, dir = 1) {
+    i = (i + items.length) % items.length;
+    if (i === cur) return;
+    if (busy) { G?.delayedCall(0.25, () => go(i, dir)); return; }
+    const inc = slides[i], out = cur >= 0 ? slides[cur] : null, first = cur < 0, p = items[i];
+    cur = i;
+    tbs.forEach((t, k) => { t.classList.toggle("is-active", k === i); t.setAttribute("aria-selected", k === i); if (G && k !== i) G.set($(".sl-bar b", t), { scaleX: 0 }); });
+    $("#sl-cur").textContent = pad(i + 1);
+    const show = () => { slides.forEach((sl) => { sl.style.visibility = sl === inc ? "visible" : "hidden"; }); if (G) G.set($$(".sl-cover", imgs), { clearProps: "all" }); };
+    if (!G || first) { show(); fill(p, i); big.textContent = pad(i + 1); autoplay(); return; }
+
+    busy = true;
+    const n = media.clientWidth < 600 ? 5 : 8;
+    const src = $("img.shot.is-loaded", inc)?.getAttribute("src");
+    const tl = G.timeline({ onComplete: () => { show(); box?.remove(); busy = false; } });
+    let box = null;
+    if (src) {
+      box = blinds(src, n);
+      const strips = $$("i", box);
+      tl.fromTo(strips, { yPercent: (k) => (k % 2 ? -102 : 102) }, { yPercent: 0, duration: 0.85, ease: "expo.inOut", stagger: { each: 0.045, from: dir > 0 ? "start" : "end" } }, 0)
+        .fromTo($$("b", box), { scale: 1.12, filter: "blur(8px)" }, { scale: 1, filter: "blur(0px)", duration: 1.1, ease: "expo.out", stagger: { each: 0.045, from: dir > 0 ? "start" : "end" } }, 0.1);
+    } else {
+      inc.style.visibility = "visible"; inc.style.zIndex = 3;
+      tl.fromTo(inc, { clipPath: dir > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.9, ease: "expo.inOut", clearProps: "clipPath,zIndex" }, 0);
+    }
+    if (out) tl.to($(".sl-cover", out), { scale: 0.88, filter: "blur(10px) brightness(.55)", duration: 0.9, ease: "expo.inOut" }, 0);
+    // giant index number rolls over
+    tl.to(big, { yPercent: -60 * dir, autoAlpha: 0, duration: 0.35, ease: "power2.in" }, 0)
+      .add(() => { big.textContent = pad(i + 1); }, 0.35)
+      .fromTo(big, { yPercent: 60 * dir, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "expo.out" }, 0.35);
+    // text blurs out and back in, line by line
+    tl.to([...info.children], { autoAlpha: 0, y: -12, filter: "blur(6px)", duration: 0.25, stagger: 0.025, ease: "power2.in" }, 0)
+      .add(() => fill(p, i), 0.4)
+      .fromTo([...info.children], { autoAlpha: 0, y: 22, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, stagger: 0.05, ease: "expo.out", clearProps: "filter" }, 0.42);
+    autoplay();
+  }
+  $("#sl-prev").addEventListener("click", () => go(cur - 1, -1));
+  $("#sl-next").addEventListener("click", () => go(cur + 1, 1));
+  tbs.forEach((t) => t.addEventListener("click", () => { const i = +t.dataset.i; go(i, i > cur ? 1 : -1); }));
+  $("#slider").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(cur + 1, 1); if (e.key === "ArrowLeft") go(cur - 1, -1); });
+  // swipe / drag on the screenshot
+  let x0 = null;
+  media.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  window.addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+  // pause only while the pointer rests on the screenshot, or the slider is off screen
+  media.addEventListener("pointerenter", () => { hovering = true; bar?.pause(); });
+  media.addEventListener("pointerleave", () => { hovering = false; if (visible) bar?.resume(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible && !hovering ? bar?.resume() : bar?.pause(); }, { threshold: 0.35 }).observe($(".work"));
+  go(0);
+}
+
+/* All websites grid, with platform filters */
+function renderSites() {
+  const grid = $("#sites-grid"), filters = $("#sites-filters");
+  if (!grid) return;
+  const all = [...PROJECTS, ...MORE_SITES];
+  $("#sites-count").textContent = `(${String(all.length).padStart(2, "0")})`;
+  grid.innerHTML = all.map((p) => {
+    const tag = p.platform ? `<span class="site-tag ${esc(p.platform)} mono">${esc(PLATFORM_LABEL[p.platform] || p.platform)}</span>` : "";
+    const inner = `
+      <span class="site-shot">${coverHTML(p, 1280, 840)}${tag}</span>
+      <span class="site-meta">
+        <span><b>${esc(p.title)}</b><em class="mono">${esc(p.region || domainOf(p.url))}</em></span>
+        ${p.url ? '<i aria-hidden="true">↗</i>' : ""}
+      </span>`;
+    return p.url
+      ? `<a class="site-card" data-platform="${esc(p.platform)}" href="${esc(p.url)}" target="_blank" rel="noopener" data-cursor="view" aria-label="Open ${esc(p.title)} (new tab)">${inner}</a>`
+      : `<div class="site-card" data-platform="${esc(p.platform)}">${inner}</div>`;
   }).join("");
-  outro.insertAdjacentHTML("beforebegin", html);
-  $$("img[data-shot]").forEach(loadShot);
+  $$("img[data-shot]", grid).forEach(loadShot);
+
+  // filter chips for the platforms that appear in the list
+  const used = Object.keys(PLATFORM_LABEL).filter((k) => all.some((p) => p.platform === k));
+  filters.innerHTML = [["all", "All"], ...used.map((k) => [k, PLATFORM_LABEL[k]])]
+    .map(([k, label]) => `<button type="button" class="sf${k === "all" ? " is-active" : ""}" data-f="${k}">${label} <sup>${k === "all" ? all.length : all.filter((p) => p.platform === k).length}</sup></button>`).join("");
+  $$(".sf", filters).forEach((btn) => btn.addEventListener("click", () => {
+    $$(".sf", filters).forEach((b) => b.classList.toggle("is-active", b === btn));
+    const f = btn.dataset.f, cards = $$(".site-card", grid);
+    const apply = () => cards.forEach((c) => (c.hidden = f !== "all" && c.dataset.platform !== f));
+    if (!window.gsap) return apply();
+    gsap.to(cards, { autoAlpha: 0, y: 16, filter: "blur(6px)", duration: 0.2, stagger: 0.01, onComplete: () => {
+      apply();
+      gsap.fromTo(cards.filter((c) => !c.hidden), { autoAlpha: 0, y: 24, filter: "blur(8px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.6, stagger: 0.04, ease: "expo.out", clearProps: "filter" });
+      window.ScrollTrigger?.refresh();
+    } });
+  }));
 }
 
 function setupMenu(lenis) {
@@ -178,7 +352,11 @@ function setupForm() {
         }),
       });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.success === false || out.success === "false") throw new Error(out.message || res.status);
+      if (!res.ok || out.success === false || out.success === "false") {
+        // FormSubmit's first reply asks the inbox owner to activate the form
+        if (/activat/i.test(out.message || "")) { note.textContent = "› Thanks! Your message is waiting: this form is being activated and will be delivered shortly."; form.reset(); return; }
+        throw new Error(out.message || res.status);
+      }
       form.reset();
       note.textContent = "› Thanks! Your message has been sent. I'll reply within 24 hours.";
     } catch (err) {
@@ -187,6 +365,79 @@ function setupForm() {
     } finally {
       btn.disabled = false; label.textContent = "Send message";
     }
+  });
+}
+
+const oldMock = (d) => `
+  <div class="old">
+    <div class="old-top">${esc(d.brand)}<small>~ Your #1 choice since 1999 ~</small></div>
+    <div class="old-nav"><a>Home</a> | <a>About Us</a> | <a>Products</a> | <a>Contact Us</a> | <a>Guestbook</a></div>
+    <div class="old-body">
+      <div class="old-side"><b>MENU</b><a>Home</a><a>Our Services</a><a>Photo Gallery</a><a>Links</a><a>Sign Guestbook</a></div>
+      <div class="old-main">
+        <h4>${esc(d.oldHeadline)}</h4>
+        <div class="old-row"><div class="old-img">IMAGE</div><div><p>We are the best company for all your needs. Please browse our website using the menu on the left side.</p><p>Thank you for visiting!!</p><span class="old-btn">CLICK HERE!!</span></div></div>
+      </div>
+    </div>
+    <div class="old-foot">Best viewed in Internet Explorer at 800x600 · Visitors: 004213</div>
+  </div>`;
+const newMock = (d) => `
+  <div class="new" style="--c1:${esc(d.colors[0])};--c2:${esc(d.colors[1])};--paper:${esc(d.paper)};--ink:${esc(d.ink)}">
+    <div class="new-nav"><b>${esc(d.brand)}<i>.</i></b><span><span>Shop</span><span>About</span><span>Contact</span></span><em>Book now</em></div>
+    <div class="new-hero"><div><span class="new-kicker">${esc(d.kicker)}</span><span class="new-h">${esc(d.headline)}</span><span class="new-p">Built by Kishan on ${esc(d.platform)}.</span><span class="new-cta">Get started &rarr;</span></div><span class="new-img"></span></div>
+    <div class="new-cards"><span><i></i>Feature one</span><span><i></i>Feature two</span><span><i></i>Feature three</span></div>
+  </div>`;
+
+/* Before/after slider: drag anywhere on the frame (mouse or touch), or use the arrow keys */
+const BA = { setPos: () => {}, swap: null };
+function setupBeforeAfter() {
+  const frame = $(".ba-frame"), range = $("#ba-range"), tabs = $("#ba-tabs");
+  if (!frame) return;
+  const setPos = (v) => { v = Math.max(0, Math.min(100, v)); frame.style.setProperty("--pos", `${v}%`); range.value = v; };
+  BA.setPos = setPos;
+  const fromEvent = (e) => { const r = frame.getBoundingClientRect(); setPos(((e.clientX - r.left) / r.width) * 100); };
+  let dragging = false;
+  frame.addEventListener("pointerdown", (e) => { dragging = true; frame.setPointerCapture(e.pointerId); fromEvent(e); });
+  frame.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
+  ["pointerup", "pointercancel"].forEach((t) => frame.addEventListener(t, () => (dragging = false)));
+  range.addEventListener("input", () => setPos(+range.value));
+
+  const show = (i) => {
+    const d = REDESIGNS[i];
+    $("#ba-before").innerHTML = d.before ? `<img src="${esc(d.before)}" alt="${esc(d.title)} before the redesign">` : oldMock(d);
+    $("#ba-after").innerHTML = d.after ? `<img src="${esc(d.after)}" alt="${esc(d.title)} after the redesign">` : newMock(d);
+    $("#ba-title").textContent = d.title;
+    const link = $("#ba-link"); link.href = d.url; link.textContent = `${domainOf(d.url)} ↗ · ${d.platform}`;
+    $("#ba-notes").innerHTML = d.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+    $$(".ba-tab", tabs).forEach((t, k) => { t.classList.toggle("is-active", k === i); t.setAttribute("aria-selected", k === i); });
+  };
+  tabs.innerHTML = REDESIGNS.map((d, i) => `<button class="ba-tab" role="tab" data-i="${i}">${esc(d.title.replace(/^Example:\s*/, ""))}</button>`).join("");
+  $$(".ba-tab", tabs).forEach((t) => t.addEventListener("click", () => (BA.swap ? BA.swap(+t.dataset.i, show) : show(+t.dataset.i))));
+  show(0);
+  setPos(50);
+}
+
+function setupDevices() {
+  const p = [...PROJECTS, ...MORE_SITES].find((x) => x.title === SHOWCASE.project);
+  if (!p || !$(".devices")) return;
+  $("#dv-name").textContent = p.title;
+  $("#dv-link").href = p.url;
+  $("#dv-link span").textContent = `Visit ${domainOf(p.url)} ↗`;
+  const [c1, c2] = p.colors || [];
+  [[".dv-desktop", "desktop", 1440, 900], [".dv-tablet", "tablet", 820, 1180], [".dv-phone", "mobile", 390, 844]].forEach(([sel, key, vw, vh]) => {
+    const screen = $(".dv-screen", $(sel)), art = $(".dv-art", screen), src = SHOWCASE.screens[key];
+    art.style.setProperty("--c1", c1); art.style.setProperty("--c2", c2);
+    art.textContent = domainOf(p.url);
+    if (src) {
+      screen.insertAdjacentHTML("beforeend", `<img class="dv-shot" src="${esc(src)}" alt="${esc(p.title)} on ${key}">`);
+      return;
+    }
+    // no screenshot supplied: load a capture of the live site at this device's real viewport size
+    screen.insertAdjacentHTML("beforeend", `<img class="dv-shot shot" alt="${esc(p.title)} on ${key}">`);
+    const img = $("img", screen);
+    img.dataset.shot = shotUrl(p.url, vw, vh);
+    img.dataset.w = vw;
+    loadShot(img);
   });
 }
 
@@ -207,7 +458,9 @@ function initMotion() {
 
   // --- Smooth scroll, kept in sync with ScrollTrigger (native scrolling when the OS asks for reduced motion)
   const reduced = root.classList.contains("reduce-motion");
-  const lenis = reduced ? null : new Lenis({ lerp: 0.1, anchors: false });
+  // Option 2 keeps smooth scrolling for everyone (the OS setting only skips the preloader)
+  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true, anchors: false });
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if (lenis) {
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -228,10 +481,13 @@ function initMotion() {
     const rx = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" }), ry = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
     window.addEventListener("pointermove", (e) => { dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY); });
     document.addEventListener("pointerover", (e) => {
-      const view = e.target.closest("[data-cursor='view']");
+      const tagged = e.target.closest("[data-cursor]");
+      const view = tagged?.dataset.cursor === "view", drag = tagged?.dataset.cursor === "drag";
       const hover = e.target.closest("a, button, input, textarea, label");
-      cursor.classList.toggle("is-view", !!view);
-      cursor.classList.toggle("is-hover", !view && !!hover);
+      $(".cursor-label").textContent = drag ? "Drag" : "View";
+      cursor.classList.toggle("is-view", view);
+      cursor.classList.toggle("is-drag", drag);
+      cursor.classList.toggle("is-hover", !tagged && !!hover);
     });
 
     $$("[data-magnetic]").forEach((el) => {
@@ -258,17 +514,18 @@ function initMotion() {
   const heroLines = $$(".ht-line");
   const heroSplit = SplitText.create(heroLines, { type: "chars", charsClass: "char" });
   heroLines.forEach((l) => l.classList.add("split-line"));
-  gsap.set(heroSplit.chars, { yPercent: 115 });
+  gsap.set(heroSplit.chars, { yPercent: 115, filter: "blur(12px)" });
   gsap.set([".hero-kicker", ".hero-sub", ".hero-cta", ".hero-scroll"], { autoAlpha: 0, y: 24 });
   gsap.set(".site-header", { autoAlpha: 0 }); // opacity only: a transform would trap the fixed mobile menu
 
   const intro = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } })
-    .to(heroSplit.chars, { yPercent: 0, duration: 1.4, stagger: 0.025 })
+    .to(heroSplit.chars, { yPercent: 0, filter: "blur(0px)", duration: 1.4, stagger: 0.025, clearProps: "filter" })
     .to(".hero-kicker", { autoAlpha: 1, y: 0, duration: 1 }, 0.3)
     .to([".hero-sub", ".hero-cta"], { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.6)
     .to(".hero-scroll", { autoAlpha: 1, y: 0, duration: 1 }, 0.8)
     .to(".site-header", { autoAlpha: 1, duration: 1 }, 0.8)
-    .from(".ht-tag", { scale: 0, rotate: -90, duration: 1, ease: "back.out(2)" }, 0.9);
+    .from(".ht-tag", { scale: 0, rotate: -90, duration: 1, ease: "back.out(2)" }, 0.9)
+    .from(".hero .fb", { scale: 0.4, autoAlpha: 0, duration: 1.4, stagger: 0.12, ease: "expo.out" }, 0.7);
 
   // Hero lines drift apart and fade as you scroll away
   gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
@@ -279,7 +536,7 @@ function initMotion() {
 
   // --- Preloader → intro
   const counter = { v: 0 };
-  if (reduced) { $(".preloader").remove(); intro.play(); }
+  if (reduced) { $(".preloader").remove(); lenis.start(); intro.play(); }
   else gsap.timeline({ onComplete: () => { lenis.start(); $(".preloader").remove(); } })
     .from(".pl-line", { autoAlpha: 0, x: -10, stagger: 0.28, duration: 0.3 }, 0.2)
     .to(counter, { v: 100, duration: 1.6, ease: "power2.inOut", onUpdate: () => { $("#pl-num").textContent = Math.round(counter.v); } }, 0)
@@ -306,7 +563,7 @@ function initMotion() {
   // --- Section headings: masked line reveal
   $$(".split-heading, .work-title, .contact-big").forEach((h) => {
     const s = SplitText.create(h, { type: "lines", mask: "lines", linesClass: "line" });
-    gsap.from(s.lines, { yPercent: 105, duration: 1.2, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: h, start: "top 85%" } });
+    gsap.from(s.lines, { yPercent: 105, filter: "blur(10px)", duration: 1.3, ease: "expo.out", stagger: 0.08, clearProps: "filter", scrollTrigger: { trigger: h, start: "top 85%" } });
   });
   $$(".label").forEach((l) => gsap.from(l, { autoAlpha: 0, x: -20, duration: 0.8, scrollTrigger: { trigger: l, start: "top 90%" } }));
 
@@ -371,29 +628,15 @@ function initMotion() {
   cards.forEach((card, i) => {
     const next = cards[i + 1];
     if (!next) return;
-    gsap.to(card, { scale: 0.9 + i * 0.03, filter: "brightness(.5)", ease: "none",
+    gsap.to(card, { scale: 0.9 + i * 0.03, "--shade": 0.55, ease: "none",
       scrollTrigger: { trigger: next, start: "top 70%", end: "top 15%", scrub: true } });
   });
-  cards.forEach((c) => gsap.from($$("h3, .sc-body > *", c), { y: 50, autoAlpha: 0, duration: 1, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: c, start: "top 75%" } }));
+  cards.forEach((c) => gsap.from($$("h3, .sc-body > *", c), { y: 50, autoAlpha: 0, filter: "blur(8px)", duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "filter", scrollTrigger: { trigger: c, start: "top 75%" } }));
 
   // --- Responsive pieces
   const mm = gsap.matchMedia();
 
   mm.add("(min-width: 900px)", () => {
-    // Work: pin and scroll horizontally
-    const track = $("#work-track");
-    const dist = () => track.scrollWidth - window.innerWidth;
-    const horiz = gsap.to(track, { x: () => -dist(), ease: "none",
-      scrollTrigger: { trigger: ".work", pin: ".work-pin", start: "top top", end: () => `+=${dist()}`, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
-
-    // Parallax inside each project image, tied to the horizontal movement
-    $$(".project").forEach((p) => {
-      gsap.fromTo($(".project-inner", p), { xPercent: -6, scale: 1.12 }, { xPercent: 6, scale: 1.12, ease: "none",
-        scrollTrigger: { trigger: p, containerAnimation: horiz, start: "left right", end: "right left", scrub: true } });
-      gsap.from($(".project-meta", p), { y: 40, autoAlpha: 0, duration: 1, ease: "expo.out",
-        scrollTrigger: { trigger: p, containerAnimation: horiz, start: "left 80%" } });
-    });
-
     // Code: pin the editor and switch files as you scroll
     const st = ScrollTrigger.create({
       trigger: ".code", start: "top top", end: "+=180%", pin: ".code-pin", scrub: true,
@@ -409,9 +652,6 @@ function initMotion() {
     return () => { onTab = showPane; };
   });
 
-  mm.add("(max-width: 899px)", () => {
-    $$(".project").forEach((p) => gsap.from(p, { y: 60, autoAlpha: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: p, start: "top 85%" } }));
-  });
 
   // Code lines type in when a pane appears
   function revealPane(i) {
@@ -423,13 +663,13 @@ function initMotion() {
   // --- Process: draw the line, light up each step
   gsap.to(".tl-fill", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".timeline", start: "top 60%", end: "bottom 60%", scrub: true } });
   $$(".tl-step").forEach((step) => {
-    gsap.from(step.children, { y: 40, autoAlpha: 0, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: step, start: "top 75%" } });
+    gsap.from([...step.children].filter((c) => !c.classList.contains("tl-dot")), { y: 40, autoAlpha: 0, filter: "blur(8px)", clearProps: "filter", duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: step, start: "top 75%" } });
     gsap.fromTo($(".tl-dot", step), { backgroundColor: "#0a0a0b", scale: 1 }, { backgroundColor: "#d4ff3f", scale: 1.3, ease: "none",
       scrollTrigger: { trigger: step, start: "top 62%", end: "top 58%", scrub: true } });
   });
 
   // --- Toolbox tiles
-  gsap.from(".tools li", { autoAlpha: 0, y: 30, duration: 0.8, ease: "expo.out", stagger: { each: 0.04, grid: "auto", from: "start" }, scrollTrigger: { trigger: ".tools", start: "top 80%" } });
+  gsap.from(".tools li", { autoAlpha: 0, y: 30, filter: "blur(6px)", clearProps: "filter", duration: 0.8, ease: "expo.out", stagger: { each: 0.04, grid: "auto", from: "start" }, scrollTrigger: { trigger: ".tools", start: "top 80%" } });
 
   // --- Contact: big type slides in from the sides
   gsap.timeline({ scrollTrigger: { trigger: ".contact", start: "top bottom", end: "top 20%", scrub: true } })
@@ -444,13 +684,82 @@ function initMotion() {
     ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%", onToggle: (s) => a.classList.toggle("is-current", s.isActive) });
   });
 
+  // --- Responsive showcase: devices assemble, count up their widths, then drift apart in depth
+  const dvs = [".dv-desktop", ".dv-tablet", ".dv-phone"].map((sel) => $(sel));
+  const widths = $$(".dv-label b"), wProxy = { p: 0 };
+  gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger: ".devices", pin: ".devices-pin", start: "top top", end: "+=320%", scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 },
+  })
+    .fromTo(dvs[0], { scale: 1.16, y: 30, rotateX: 12 }, { scale: 1, y: 0, rotateX: 0, duration: 1, ease: "power2.out" }, 0)
+    .fromTo(dvs[1], { xPercent: 110, scale: 0.7, autoAlpha: 0, filter: "blur(14px)" }, { xPercent: 0, scale: 1, autoAlpha: 1, filter: "blur(0px)", duration: 1, ease: "power2.out" }, 0.5)
+    .fromTo(dvs[2], { xPercent: -160, scale: 0.7, autoAlpha: 0, filter: "blur(14px)" }, { xPercent: 0, scale: 1, autoAlpha: 1, filter: "blur(0px)", duration: 1, ease: "power2.out" }, 0.7)
+    .fromTo(".dv-label", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.1 }, 1.4)
+    .fromTo(wProxy, { p: 0 }, { p: 1, duration: 0.8, ease: "power2.out", onUpdate: () => widths.forEach((b) => (b.textContent = Math.round(+b.dataset.to * wProxy.p))) }, 1.4)
+    .to(dvs, { y: (i) => [-10, -26, -38][i], duration: 2.4, ease: "sine.inOut" }, 1.9)
+    .to(dvs[2], { rotate: -5, y: -16, duration: 0.8, ease: "power2.inOut" }, 3.6)
+    .to(dvs[1], { rotate: 3, duration: 0.8, ease: "power2.inOut" }, 3.6)
+    .to({}, { duration: 0.6 });
+
+  // --- Slider and website grid reveal
+  gsap.from(".slider", { y: 60, autoAlpha: 0, filter: "blur(14px)", duration: 1.3, ease: "expo.out", clearProps: "filter", scrollTrigger: { trigger: ".slider", start: "top 85%" } });
+  gsap.from(".sl-thumb", { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".sl-thumbs", start: "top 92%" } });
+  gsap.set(".site-card", { autoAlpha: 0 });
+  ScrollTrigger.batch(".site-card", {
+    start: "top 88%", once: true,
+    onEnter: (els) => gsap.fromTo(els, { y: 50, autoAlpha: 0, filter: "blur(10px)" }, { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 1, stagger: 0.08, ease: "expo.out", clearProps: "filter" }),
+  });
+
+  // --- Glass header once the page is scrolled
+  ScrollTrigger.create({ start: 80, end: "max", toggleClass: { targets: ".site-header", className: "scrolled" } });
+
+  // --- Aurora blobs drift slowly and shift as you scroll
+  [[".a1", 120, 80], [".a2", -100, 120], [".a3", 90, -90]].forEach(([sel, x, y], i) => {
+    gsap.to(`.aurora ${sel}`, { x, y, scale: 1.15, duration: 14 + i * 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  });
+  gsap.to(".aurora", { yPercent: -12, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 1.5 } });
+
+  // --- Floating logos: parallax by depth
+  $$(".fb").forEach((el) => {
+    const speed = +el.dataset.speed || 0.5;
+    gsap.fromTo(el, { y: 140 * speed }, { y: -140 * speed, ease: "none",
+      scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: 1 } });
+  });
+  $$(".about .fb, .redesigns .fb, .contact .fb").forEach((el) =>
+    gsap.from($(".fb-in", el), { autoAlpha: 0, filter: "blur(14px)", duration: 1.4, ease: "expo.out", clearProps: "filter", scrollTrigger: { trigger: el.closest("section"), start: "top 75%" } }));
+
+  // --- Before/after: the handle sweeps across when the slider scrolls into view; tabs swap with a blur
+  ScrollTrigger.create({
+    trigger: ".ba-frame", start: "top 70%", once: true,
+    onEnter: () => {
+      const p = { v: 100 };
+      gsap.timeline({ onUpdate: () => BA.setPos(p.v) })
+        .to(p, { v: 12, duration: 1.1, ease: "power2.inOut" })
+        .to(p, { v: 50, duration: 1, ease: "power3.out" });
+    },
+  });
+  gsap.from(".ba-frame", { y: 80, scale: 0.94, autoAlpha: 0, filter: "blur(16px)", duration: 1.4, ease: "expo.out", clearProps: "filter", scrollTrigger: { trigger: ".ba-frame", start: "top 85%" } });
+  BA.swap = (i, show) => {
+    gsap.timeline()
+      .to(".ba-layer", { filter: "blur(14px)", autoAlpha: 0, duration: 0.3, ease: "power2.in" })
+      .add(() => { show(i); BA.setPos(85); })
+      .to(".ba-layer", { filter: "blur(0px)", autoAlpha: 1, duration: 0.5, ease: "power2.out", clearProps: "filter" })
+      .add(() => { const p = { v: 85 }; gsap.to(p, { v: 50, duration: 0.9, ease: "power3.out", onUpdate: () => BA.setPos(p.v) }); }, "-=0.3");
+  };
+
+  // pins were created out of page order; sort so each one accounts for the pins above it
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }
 
 /* ========================================================================== */
 function boot() {
   $("#year").textContent = new Date().getFullYear();
-  renderProjects();
+  setupSlider();
+  renderSites();
+  setupBeforeAfter();
+  setupDevices();
   setupForm();
   setupToolGlow();
 
