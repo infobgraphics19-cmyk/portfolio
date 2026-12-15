@@ -39,3 +39,21 @@ A static preview of the planned Shopify rebuild, for client review. Open `index.
 - Happy hour days, times and specials for each location (marked "Sample specials")
 - The weekly sports and music schedule, and who updates it (marked "Sample schedule")
 - Pono for a Purpose details: how fundraiser nights work and the contact email
+
+## v4: simplified, on-brand homepage (Dec 2026)
+
+`v4/` follows the client's latest feedback: the site should focus on **ordering online, catering, checking rewards, and events & activities**, feel less corporate, and have less going on.
+
+- **Brand:** section backgrounds alternate between `#222222` and `#212529` (lime `#b2d233` stays as the accent). Headings use **Luckiest Guy**; body text, buttons and small labels use **Lexend**. Overrides live in `v4/assets/brand.css`.
+- **Page order:** hero (Order online / Order catering), four big tiles (Order Online, Catering, My Rewards, Events), Order online (both locations), Catering, Pono Rewards (join, check points, app badges), Events & activities, footer.
+- **Removed from the homepage:** menu tabs, app section, gift cards / private events / Pono for a Purpose cards, the 15-years strip and the FAQ. Gift cards, private events and Pono for a Purpose are still linked from the footer.
+- **Animations:** same calm reveals and order-button pulse as v3-dark.
+
+### How staff will edit events in Shopify
+
+- Each event card is one **Event** metaobject: title, date, start/end time, location (Downtown, Capitola or Both), short description and photo.
+- Each "Every week" row is one **Weekly special** metaobject: day, title, one-line description and location.
+- Staff add, edit or delete entries in the Shopify admin under Content → Metaobjects, with no code. The section can hide events whose date has passed.
+- The events and weekly rows in the mockup are samples.
+
+Rebuild with `python3 v4/build.py`.

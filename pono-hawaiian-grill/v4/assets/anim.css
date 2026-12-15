@@ -1,0 +1,44 @@
+/* Pono v3-dark motion layer: calm entrances on a few key sections and a
+   soft pulse on the two main order buttons. Content stays visible without JS. */
+
+/* ---------- hero entrance (on load) ---------- */
+html.anim .hero__badge,
+html.anim .hero h1,
+html.anim .hero__lede,
+html.anim .hero__ctas { animation: rise 1.6s cubic-bezier(.22, 1, .36, 1) both; }
+html.anim .hero__badge { animation-delay: .2s; }
+html.anim .hero h1     { animation-delay: .4s; }
+html.anim .hero__lede  { animation-delay: .65s; }
+html.anim .hero__ctas  { animation-delay: .9s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- scroll reveals (selected sections only) ---------- */
+html.anim .rv {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1), transform 1.4s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--d, 0s);
+}
+html.anim .rv.is-in { opacity: 1; transform: none; }
+
+/* rewards progress bar fills once */
+html.anim .rcard__bar > i { transform-origin: left; transition: transform 2s .8s cubic-bezier(.22, 1, .36, 1); }
+html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
+
+/* ---------- CTA pulse: a lime ring that ripples out and fades ----------
+   Spread is capped at 10px and the gaps around both buttons are widened
+   so the ring never touches neighbouring elements. */
+.pulse { animation: pulse-ring 2.8s cubic-bezier(.22, 1, .36, 1) infinite; }
+.pulse:hover { animation: none; }
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(178, 210, 51, .9); }
+  70%  { box-shadow: 0 0 0 10px rgba(178, 210, 51, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(178, 210, 51, 0); }
+}
+.hero__ctas { gap: 24px; }
+.header__actions { gap: 18px; }
+
+/* card hover lift (hover only, no autoplay) */
+.action, .dish, .spot, .way { transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .5s, border-color .4s, background .4s; }
+.action:hover, .dish:hover, .way:hover { transform: translateY(-4px); }
+.dish__img img, .way__media img, .spot__photo img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.dish:hover .dish__img img, .way:hover .way__media img, .spot:hover .spot__photo img { transform: scale(1.04); }
