@@ -233,64 +233,86 @@ events = f"""<section class="section bg-a" id="events">
 ADO = "https://adoboloco.com"
 PHF = "https://ponohawaiianfoods.com"
 ado_products = [
-    ("ado-hamajang.webp", "Hamajang", "Smoky ghost &amp; habanero hot sauce", "$12.99", ADO + "/shop/hamajang/"),
-    ("ado-kolohekid.webp", "Kolohe Kid", "Ghost pepper hot sauce", "$12.99", ADO + "/shop/kolohekid-ghost-pepper-hawaiian-hotsauce/"),
-    ("ado-pineapple.webp", "Pineapple Habanero", "Sweet heat pepper sauce", "$12.99", ADO + "/shop/pineapple-habanero-hot-sauce/"),
-    ("ado-maui.webp", "Maui No Ka Oi", "Trinidad scorpion hot sauce", "$12.99", ADO + "/shop/maui-nokaoi-trinidad-moruga-scorpion-sauce/"),
-    ("ado-fiyafiya.webp", "Fiya! Fiya!", "Scorching heat, big flavor", "$16.99", ADO + "/shop/fiyafiya/"),
-    ("ado-island-wings.webp", "Island Wings", "Roasted pineapple &amp; hot honey", "$12.99", ADO + "/shop/island-wings/"),
-    ("ado-jalapeno-chico.webp", "Jalape&ntilde;o Chico", "Smoked jalape&ntilde;o taco sauce", "$14.99", ADO + "/shop/jalapeno-chico-taco-sauce/"),
-    ("ado-garlic-gurl.webp", "Garlic Gurl Sriracha", "Green garlic sriracha", "$12.99", ADO + "/shop/garlic-gurl-sriracha-green/"),
-    ("ado-guava-bbq.webp", "Guava Hawaiian Barbecue", "For dipping, glazing &amp; grilling", "$12.99", ADO + "/shop/guava-hawaiian-barbecue/"),
-    ("ado-pineapple-bbq.webp", "Pineapple Hawaiian Barbecue", "Sweet island barbecue sauce", "$12.99", ADO + "/shop/pineapple-hawaiian-barbecue/"),
-    ("ado-calamansi-bbq.webp", "Calamansi Hawaiian Barbecue", "Bright citrus barbecue sauce", "$12.99", ADO + "/shop/calamansi-hawaiian-barbecue/"),
-    ("ado-bodega.webp", "Bodega Secret Sauce", "Super secret sandwich sauce", "$12.99", ADO + "/shop/bodega-super-secret-sandwich-sauce/"),
+    ("Hot sauce", "ado-hamajang.webp", "Hamajang", "Smoky ghost &amp; habanero hot sauce", "$12.99", ADO + "/shop/hamajang/"),
+    ("Hot sauce", "ado-kolohekid.webp", "Kolohe Kid", "Ghost pepper hot sauce", "$12.99", ADO + "/shop/kolohekid-ghost-pepper-hawaiian-hotsauce/"),
+    ("Hot sauce", "ado-pineapple.webp", "Pineapple Habanero", "Sweet heat pepper sauce", "$12.99", ADO + "/shop/pineapple-habanero-hot-sauce/"),
+    ("Hot sauce", "ado-maui.webp", "Maui No Ka Oi", "Trinidad scorpion hot sauce", "$12.99", ADO + "/shop/maui-nokaoi-trinidad-moruga-scorpion-sauce/"),
+    ("Hot sauce", "ado-fiyafiya.webp", "Fiya! Fiya!", "Scorching heat, big flavor", "$16.99", ADO + "/shop/fiyafiya/"),
+    ("Wing sauce", "ado-island-wings.webp", "Island Wings", "Roasted pineapple &amp; hot honey", "$12.99", ADO + "/shop/island-wings/"),
+    ("Taco sauce", "ado-jalapeno-chico.webp", "Jalape&ntilde;o Chico", "Smoked jalape&ntilde;o taco sauce", "$14.99", ADO + "/shop/jalapeno-chico-taco-sauce/"),
+    ("Sriracha", "ado-garlic-gurl.webp", "Garlic Gurl Sriracha", "Green garlic sriracha", "$12.99", ADO + "/shop/garlic-gurl-sriracha-green/"),
+    ("Barbecue", "ado-guava-bbq.webp", "Guava Hawaiian Barbecue", "For dipping, glazing &amp; grilling", "$12.99", ADO + "/shop/guava-hawaiian-barbecue/"),
+    ("Barbecue", "ado-pineapple-bbq.webp", "Pineapple Hawaiian Barbecue", "Sweet island barbecue sauce", "$12.99", ADO + "/shop/pineapple-hawaiian-barbecue/"),
+    ("Barbecue", "ado-calamansi-bbq.webp", "Calamansi Hawaiian Barbecue", "Bright citrus barbecue sauce", "$12.99", ADO + "/shop/calamansi-hawaiian-barbecue/"),
+    ("Sandwich sauce", "ado-bodega.webp", "Bodega Secret Sauce", "Super secret sandwich sauce", "$12.99", ADO + "/shop/bodega-super-secret-sandwich-sauce/"),
 ]
 phf_products = [
-    ("phf-furikake.webp", "Nori Komi Furikake", "Rice seasoning, 2.5oz", "$8.99", PHF + "/products/pono-hawaiian-nori-komi-furikake-rice-seasoning"),
-    ("phf-crunch-spicy.webp", "Island Chili Crunch (Spicy)", "Umami chili oil crunch, 6oz", "$9.99", PHF + "/products/island-chili-crunch-6oz"),
-    ("phf-crunch-mild.webp", "Island Chili Crunch (Mild)", "Umami chili oil crunch, 6oz", "$9.99", PHF + "/products/island-chili-crunch-mild-6oz"),
-    ("phf-shallots.webp", "Island Crispy Shallots", "Plant-based crunchy topping", "$8.99", PHF + "/products/island-crispy-seasoned-shallots"),
-    ("phf-goma.webp", "Nori Goma Furikake", "Sesame rice seasoning, no MSG", "$10.99", PHF + "/products/coming-soon-new-nori-goma-furikake-no-msg-non-gmo-japanese-umami-topping-4-5oz"),
-    ("phf-variety.webp", "Island Variety Pack", "Furikake, crunch &amp; shallots", "$32.99", PHF + "/products/island-variety-pack-nori-komi-furikake-nori-goma-furikake-island-crispy-seasoned-shallots-island-chili-crunch-spicy-mild"),
-    ("phf-crunch-6pack.webp", "Chili Crunch 6 Pack", "Mix &amp; match bundle", "$39.99", PHF + "/products/6-pack-island-chili-crunch-bundle-umami-crunchy-chili-crunch-mix-and-match-plus-free-limited-time-shipping"),
-    ("phf-furikake-2pack.webp", "Furikake Two Pack", "2 &times; 2.5oz Nori Komi", "$13.99", PHF + "/products/pono-hawaiian-nori-komi-furikake"),
-    ("phf-furikake-1lb.webp", "Furikake 1lb Bulk", "Nori Komi, bulk size", "$29.99", PHF + "/products/furikake-seasoning"),
-    ("phf-shaka-tee.webp", "Make Shaka Tee", "Fitted cotton/poly tee", "$28.00", PHF + "/products/make-shaka-fitted-tee"),
-    ("phf-aloha-crewneck.webp", "Aloha Always Crewneck", "Unisex sweatshirt", "$45.00", PHF + "/products/aloha-always-crewneck-sweatshirt"),
-    ("phf-mug.webp", "Pono Travel Mug", "Stainless travel mug", "$19.99", PHF + "/products/pono-hawaiian-travel-mug"),
+    ("Furikake", "phf-furikake.webp", "Nori Komi Furikake", "Rice seasoning, 2.5oz", "$8.99", PHF + "/products/pono-hawaiian-nori-komi-furikake-rice-seasoning"),
+    ("Chili crunch", "phf-crunch-spicy.webp", "Island Chili Crunch (Spicy)", "Umami chili oil crunch, 6oz", "$9.99", PHF + "/products/island-chili-crunch-6oz"),
+    ("Chili crunch", "phf-crunch-mild.webp", "Island Chili Crunch (Mild)", "Umami chili oil crunch, 6oz", "$9.99", PHF + "/products/island-chili-crunch-mild-6oz"),
+    ("Topping", "phf-shallots.webp", "Island Crispy Shallots", "Plant-based crunchy topping", "$8.99", PHF + "/products/island-crispy-seasoned-shallots"),
+    ("Furikake", "phf-goma.webp", "Nori Goma Furikake", "Sesame rice seasoning, no MSG", "$10.99", PHF + "/products/coming-soon-new-nori-goma-furikake-no-msg-non-gmo-japanese-umami-topping-4-5oz"),
+    ("Bundle", "phf-variety.webp", "Island Variety Pack", "Furikake, crunch &amp; shallots", "$32.99", PHF + "/products/island-variety-pack-nori-komi-furikake-nori-goma-furikake-island-crispy-seasoned-shallots-island-chili-crunch-spicy-mild"),
+    ("Bundle", "phf-crunch-6pack.webp", "Chili Crunch 6 Pack", "Mix &amp; match bundle", "$39.99", PHF + "/products/6-pack-island-chili-crunch-bundle-umami-crunchy-chili-crunch-mix-and-match-plus-free-limited-time-shipping"),
+    ("Bundle", "phf-furikake-2pack.webp", "Furikake Two Pack", "2 &times; 2.5oz Nori Komi", "$13.99", PHF + "/products/pono-hawaiian-nori-komi-furikake"),
+    ("Bulk", "phf-furikake-1lb.webp", "Furikake 1lb Bulk", "Nori Komi, bulk size", "$29.99", PHF + "/products/furikake-seasoning"),
+    ("Merch", "phf-shaka-tee.webp", "Make Shaka Tee", "Fitted cotton/poly tee", "$28.00", PHF + "/products/make-shaka-fitted-tee"),
+    ("Merch", "phf-aloha-crewneck.webp", "Aloha Always Crewneck", "Unisex sweatshirt", "$45.00", PHF + "/products/aloha-always-crewneck-sweatshirt"),
+    ("Merch", "phf-mug.webp", "Pono Travel Mug", "Stainless travel mug", "$19.99", PHF + "/products/pono-hawaiian-travel-mug"),
 ]
 
 
-def shop_section(sid, bg, kicker, title, blurb, site, site_label, items):
-    cards = "".join(f"""      <a class="prod" role="listitem" href="{url}" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/{img}" alt="{name}" width="600" height="600" loading="lazy"></span>
-        <span class="prod__body"><b>{name}</b><span>{sub}</span><span class="prod__foot"><em>{price}</em><span class="prod__go">Shop {I["arrow"]}</span></span></span>
-      </a>
-""" for img, name, sub, price, url in items)
-    return f"""<section class="section brandshop {bg}" id="{sid}">
+PAUSE = ico('<rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/>')
+PLAYI = ico('<path d="M8 5.5v13l10.5-6.5z"/>')
+
+
+def shop_section(sid, bg, mod, logo, logo_alt, kicker, title, blurb, perks, site, site_label, items):
+    cards = "".join(f"""        <a class="prod" role="listitem" href="{url}" target="_blank" rel="noopener" aria-label="{name}, {price}, opens {site_label.replace('Shop all ', '')}">
+          <span class="prod__img"><img src="assets/products/{img}" alt="" width="600" height="600" loading="lazy"><span class="prod__tag">{tag}</span></span>
+          <span class="prod__body"><b>{name}</b><span class="prod__sub">{sub}</span>
+            <span class="prod__foot"><em>{price}</em><span class="prod__cta">Shop now {I["arrow"]}</span></span></span>
+        </a>
+""" for tag, img, name, sub, price, url in items)
+    perk_html = "".join(f'<li>{I["check"]}<span>{x}</span></li>' for x in perks)
+    n = len(items)
+    return f"""<section class="section brandshop brandshop--{mod} {bg}" id="{sid}" aria-labelledby="{sid}-title">
   <div class="wrap">
-    <div class="shead">
-      <div><p class="kicker">{kicker}</p><h2>{title}</h2></div>
-      <div class="shead__aside"><p>{blurb}</p><a class="btn btn--line btn--sm" href="{site}" target="_blank" rel="noopener">{site_label} {I["arrow"]}</a></div>
+    <div class="bs-head">
+      <div class="bs-id">
+        <span class="bs-logo"><img src="assets/brands/{logo}" alt="{logo_alt}" loading="lazy"></span>
+        <div><p class="kicker">{kicker}</p><h2 id="{sid}-title">{title}</h2></div>
+      </div>
+      <div class="bs-aside"><p>{blurb}</p><ul class="bs-perks">{perk_html}</ul></div>
     </div>
-    <div class="carousel" data-carousel>
-      <div class="prods" role="list" aria-label="{kicker} products" tabindex="0">
+    <div class="bs-slider" data-carousel data-interval="3800" aria-roledescription="carousel" aria-label="{kicker} products">
+      <div class="prods" role="list" tabindex="0">
 {cards}      </div>
-      <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous products" data-dir="-1">{I["arrow"]}</button>
-      <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next products" data-dir="1">{I["arrow"]}</button>
+      <div class="bs-controls">
+        <div class="bs-nav">
+          <button class="bs-btn" type="button" data-dir="-1" aria-label="Previous products"><span class="bs-flip">{I["arrow"]}</span></button>
+          <button class="bs-btn" type="button" data-dir="1" aria-label="Next products">{I["arrow"]}</button>
+        </div>
+        <div class="bs-progress" aria-hidden="true"><i></i></div>
+        <span class="bs-count" aria-live="polite"><b>01</b> / {n:02d}</span>
+        <button class="bs-btn bs-play" type="button" aria-label="Pause auto-scroll" aria-pressed="false"><span class="bs-play__pause">{PAUSE}</span><span class="bs-play__play">{PLAYI}</span></button>
+        <a class="btn btn--order btn--sm bs-all" href="{site}" target="_blank" rel="noopener">{site_label} {I["arrow"]}</a>
+      </div>
     </div>
   </div>
 </section>
 """
 
 
-shop_phf = shop_section("pono-foods", "bg-b", "Pono Hawaiian Foods", "Take Pono <span class=\"script\">home</span>",
-                        "Furikake, chili crunch, crispy shallots and Pono merch, shipped to your door.",
-                        PHF, "Shop Pono Hawaiian Foods", phf_products)
-shop_ado = shop_section("adoboloco", "bg-a", "Adoboloco hot sauce", "Bring the <span class=\"script\">heat</span>",
-                        "Maui-made hot sauces and Hawaiian barbecue from our sister brand, as seen on Hot Ones.",
-                        ADO, "Shop Adoboloco", ado_products)
+shop_phf = shop_section("pono-foods", "bg-b", "phf", "pono-hawaiian-foods.webp", "Pono Hawaiian Foods logo",
+                        "Pono Hawaiian Foods", "Take Pono <span class=\"script\">home</span>",
+                        "The furikake, chili crunch and crispy shallots from our kitchen, bottled for your rice bowls at home.",
+                        ["Plant-based, no MSG", "Gluten-free furikake", "Free shipping on bundles"],
+                        PHF, "Shop all Pono Hawaiian Foods", phf_products)
+shop_ado = shop_section("adoboloco", "bg-a", "ado", "adoboloco.webp", "Adoboloco, established 2011, Maui Hawaii",
+                        "Adoboloco hot sauce", "Bring the <span class=\"script\">heat</span>",
+                        "Small-batch hot sauces and Hawaiian barbecue from our sister brand on Maui.",
+                        ["Made on Maui since 2011", "As seen on Hot Ones", "Free U.S. shipping on 3-packs"],
+                        ADO, "Shop all Adoboloco", ado_products)
 
 # floating "Live events" button (top right, under the header)
 live_btn = (f'<a class="live-fab" href="#events" aria-label="Live events this week">'
@@ -308,8 +330,10 @@ main = ("<main id=\"main\">\n\n" + hero   # Maui-style grindz
         + "</main>\n")
 
 html = head + "</head>\n" + top + live_btn + main + actionbar + rest
-# Downtown closes at 9pm Sunday to Thursday (client, Dec 2026). v3 had 9:30pm Tue-Thu.
-html = html.replace('"closes": "21:30"', '"closes": "21:00"').replace('["11:00", "21:30"]', '["11:00", "21:00"]').replace("11am – 9:30pm", "11am – 9pm")
+# Downtown closes at 9:30pm Sunday to Thursday (client, Dec 2026; Monday stays closed). v3 had Sunday at 9pm.
+html = (html.replace('"dayOfWeek": "Sunday",\n      "opens": "11:00",\n      "closes": "21:00"', '"dayOfWeek": "Sunday",\n      "opens": "11:00",\n      "closes": "21:30"')
+            .replace('"hours": [["11:00", "21:00"], null,', '"hours": [["11:00", "21:30"], null,')
+            .replace('<th scope="row">Sun</th><td>11am – 9pm</td>', '<th scope="row">Sun</th><td>11am – 9:30pm</td>'))
 html = html.replace("</body>", "<script>\n" + (HERE / "assets/anim.js").read_text() + (HERE / "assets/carousel.js").read_text() + "</script>\n</body>")
 (HERE / "index.html").write_text(html)
 print("wrote", HERE / "index.html", len(html), "bytes")

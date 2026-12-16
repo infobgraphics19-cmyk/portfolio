@@ -47,7 +47,7 @@ A static preview of the planned Shopify rebuild, for client review. Open `index.
 - **Brand:** section backgrounds alternate between `#222222` and `#212529` (lime `#b2d233` stays as the accent). Headings use **Luckiest Guy**; body text, buttons and small labels use **Lexend**. Overrides live in `v4/assets/brand.css`.
 - **Page order (client review, round 2):** hero, Events & activities, four big tiles (Order Online, Catering, My Rewards, Events), Order online (both locations), Feed the whole team (catering), Eat. Earn. Repeat. (rewards), Take Pono home (Pono Hawaiian Foods products), Bring the heat (Adoboloco products), footer.
 - **Round 2 also:** removed the small status bar above the header, tightened section spacing, and added a floating red "Live events" button (top right on desktop, above the bottom bar on phones) that jumps to Events.
-- **Products:** 12 in-stock products from each store (prices as of Dec 2026), shown in a swipeable carousel with arrow buttons. Each card opens that product on adoboloco.com or ponohawaiianfoods.com in a new tab. On Shopify the Pono Hawaiian Foods cards can come from a collection; Adoboloco is WooCommerce, so its picks stay a short hand-picked list.
+- **Products:** 12 in-stock products from each store (prices as of Dec 2026). Each brand section has its logo, three perks and a slider with category tags on the cards, prev/next buttons, a progress bar, a "01 / 12" counter, a pause/play button, a "Shop all" link and auto-scroll every ~4 seconds. Auto-scroll pauses on hover, touch or keyboard focus and when the slider is off screen. Each card opens that product on adoboloco.com or ponohawaiianfoods.com in a new tab. On Shopify the Pono Hawaiian Foods cards can come from a collection; Adoboloco is WooCommerce, so its picks stay a short hand-picked list.
 - **Removed from the homepage:** menu tabs, app section, gift cards / private events / Pono for a Purpose cards, the 15-years strip and the FAQ. Gift cards, private events and Pono for a Purpose are still linked from the footer.
 - **Animations:** same calm reveals and order-button pulse as v3-dark.
 
@@ -62,4 +62,4 @@ Rebuild with `python3 v4/build.py`.
 
 ### Hours update (Dec 2026)
 
-Downtown closes at 9pm Sunday to Thursday (was 9:30pm Tue–Thu). Fixed in `build.py` (location pages) and `v4/build.py`; Monday is still shown as closed. All Luckiest Guy text is set in capitals.
+Downtown closes at 9:30pm Sunday to Thursday (Sunday was 9pm). Fixed in `build.py` (location pages) and `v4/build.py`; Monday is still shown as closed. All Luckiest Guy text is set in capitals.

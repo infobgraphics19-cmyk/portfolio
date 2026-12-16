@@ -22,7 +22,7 @@ LOCS = {
         maps="https://www.google.com/maps/dir/?api=1&destination=120+Union+St+Santa+Cruz+CA+95060",
         embed="https://www.google.com/maps?q=Pono+Hawaiian+Grill+120+Union+St+Santa+Cruz+CA+95060&output=embed",
         ig="ogponohawaiian", igurl="https://instagram.com/ogponohawaiian",
-        hours=[("11:00", "21:00"), None, ("11:00", "21:00"), ("11:00", "21:00"), ("11:00", "21:00"), ("11:00", "22:00"), ("11:00", "22:00")],
+        hours=[("11:00", "21:30"), None, ("11:00", "21:30"), ("11:00", "21:30"), ("11:00", "21:30"), ("11:00", "22:00"), ("11:00", "22:00")],
         hero=img("dtsc_inside_1.jpg", 2000), card=img("IMG_5993.jpg", 1200),
         tag="Stage · Full bar · 15 taps",
         vibe="Downtown's island-style hangout: a full tropical bar, a real stage for live music, game day on the big screens, and room for the whole crew.",
