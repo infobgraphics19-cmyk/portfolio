@@ -45,7 +45,9 @@ A static preview of the planned Shopify rebuild, for client review. Open `index.
 `v4/` follows the client's latest feedback: the site should focus on **ordering online, catering, checking rewards, and events & activities**, feel less corporate, and have less going on.
 
 - **Brand:** section backgrounds alternate between `#222222` and `#212529` (lime `#b2d233` stays as the accent). Headings use **Luckiest Guy**; body text, buttons and small labels use **Lexend**. Overrides live in `v4/assets/brand.css`.
-- **Page order:** hero (Order online / Order catering), four big tiles (Order Online, Catering, My Rewards, Events), Order online (both locations), Catering, Pono Rewards (join, check points, app badges), Events & activities, footer.
+- **Page order (client review, round 2):** hero, Events & activities, four big tiles (Order Online, Catering, My Rewards, Events), Order online (both locations), Feed the whole team (catering), Eat. Earn. Repeat. (rewards), Take Pono home (Pono Hawaiian Foods products), Bring the heat (Adoboloco products), footer.
+- **Round 2 also:** removed the small status bar above the header, tightened section spacing, and added a floating red "Live events" button (top right on desktop, above the bottom bar on phones) that jumps to Events.
+- **Products:** four in-stock best sellers from each store (prices as of Dec 2026). Each card opens that product on adoboloco.com or ponohawaiianfoods.com in a new tab. On Shopify the Pono Hawaiian Foods cards can come from a collection; Adoboloco is WooCommerce, so its picks stay a short hand-picked list.
 - **Removed from the homepage:** menu tabs, app section, gift cards / private events / Pono for a Purpose cards, the 15-years strip and the FAQ. Gift cards, private events and Pono for a Purpose are still linked from the footer.
 - **Animations:** same calm reveals and order-button pulse as v3-dark.
 

@@ -88,6 +88,8 @@ head = head.replace('<meta name="description" content="Maui-style poke, plate lu
                     '<meta name="description" content="Order Maui-style poke and plate lunches online from Pono Hawaiian Grill in Downtown Santa Cruz and Capitola. Book catering, check your Pono Rewards and see what\'s on this week.">')
 
 top = cut('<body>', '<main id="main">')
+# client: remove the small status bar above the header
+top = top.replace(cut('<div class="utility">', '<header', top), '')
 nav_old = cut('      <a href="index.html#menu">Menu</a>', '    </nav>', top)
 top = top.replace(nav_old, ('      <a href="#order">Order Online</a>\n'
                             f'      <a href="{CATERING_URL}">Catering</a>\n'
@@ -208,7 +210,7 @@ event_cards = "".join(f"""      <article class="ev">
 weekly_rows = "".join(f"""        <li><span class="wk__day">{d}</span><span class="wk__ico">{I[ic]}</span><span class="wk__what"><b>{t}</b><span>{s}</span></span><span class="wk__where">{w}</span></li>
 """ for d, ic, t, s, w in weekly_data)
 
-events = f"""<section class="section bg-b" id="events">
+events = f"""<section class="section bg-a" id="events">
   <div class="wrap">
     <div class="shead">
       <div><p class="kicker">Events &amp; activities</p><h2>What's on at <span class="script">Pono</span></h2></div>
@@ -226,14 +228,66 @@ events = f"""<section class="section bg-b" id="events">
 """
 
 
-main = ("<main id=\"main\">\n\n" + hero + actions + "\n"
-        + spots            # 1 Order online
-        + cater            # 2 Catering
-        + rewards + "\n"   # 3 Rewards / check your points
-        + events + "\n"    # 4 Events & activities (staff-editable)
+# ------------------------------------------------------------------ products from the family brands
+# Best sellers picked from each store (Dec 2026). Every card links to the product on its own site.
+ADO = "https://adoboloco.com"
+PHF = "https://ponohawaiianfoods.com"
+ado_products = [
+    ("kolohe.webp", "Kolohe Kid", "Ghost pepper hot sauce", "$12.99", ADO + "/shop/kolohekid-ghost-pepper-hawaiian-hotsauce/"),
+    ("pineapple.webp", "Pineapple Habanero", "Sweet heat pepper sauce", "$12.99", ADO + "/shop/pineapple-habanero-hot-sauce/"),
+    ("guava.webp", "Guava Hawaiian Barbecue", "For dipping, glazing &amp; grilling", "$12.99", ADO + "/shop/guava-hawaiian-barbecue/"),
+    ("garlic.webp", "Garlic Gurl Sriracha", "Green garlic sriracha", "$12.99", ADO + "/shop/garlic-gurl-sriracha-green/"),
+]
+phf_products = [
+    ("furikake.webp", "Nori Komi Furikake", "Rice seasoning, 2.5oz", "$8.99", PHF + "/products/pono-hawaiian-nori-komi-furikake-rice-seasoning"),
+    ("crunch-spicy.webp", "Island Chili Crunch", "Spicy umami chili oil, 6oz", "$9.99", PHF + "/products/island-chili-crunch-6oz"),
+    ("shallots.webp", "Island Crispy Shallots", "Plant-based crunchy topping", "$8.99", PHF + "/products/island-crispy-seasoned-shallots"),
+    ("goma.webp", "Nori Goma Furikake", "Sesame rice seasoning, no MSG", "$10.99", PHF + "/products/coming-soon-new-nori-goma-furikake-no-msg-non-gmo-japanese-umami-topping-4-5oz"),
+]
+
+
+def shop_section(sid, bg, kicker, title, blurb, site, site_label, items):
+    cards = "".join(f"""      <a class="prod" href="{url}" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/{img}" alt="{name}" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>{name}</b><span>{sub}</span><span class="prod__foot"><em>{price}</em><span class="prod__go">Shop {I["arrow"]}</span></span></span>
+      </a>
+""" for img, name, sub, price, url in items)
+    return f"""<section class="section brandshop {bg}" id="{sid}">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="kicker">{kicker}</p><h2>{title}</h2></div>
+      <div class="shead__aside"><p>{blurb}</p><a class="btn btn--line btn--sm" href="{site}" target="_blank" rel="noopener">{site_label} {I["arrow"]}</a></div>
+    </div>
+    <div class="prods">
+{cards}    </div>
+  </div>
+</section>
+"""
+
+
+shop_phf = shop_section("pono-foods", "bg-b", "Pono Hawaiian Foods", "Take Pono <span class=\"script\">home</span>",
+                        "Our furikake, chili crunch and crispy shallots, made for your rice bowls at home.",
+                        PHF, "Shop Pono Hawaiian Foods", phf_products)
+shop_ado = shop_section("adoboloco", "bg-a", "Adoboloco hot sauce", "Bring the <span class=\"script\">heat</span>",
+                        "Maui-made hot sauces and Hawaiian barbecue from our sister brand, as seen on Hot Ones.",
+                        ADO, "Shop Adoboloco", ado_products)
+
+# floating "Live events" button (top right, under the header)
+live_btn = (f'<a class="live-fab" href="#events" aria-label="Live events this week">'
+            f'<span class="live-fab__dot" aria-hidden="true"></span><span>Live events</span></a>\n')
+
+
+main = ("<main id=\"main\">\n\n" + hero   # Maui-style grindz
+        + events + "\n"   # client order: events right after the hero
+        + actions + "\n"  # Order Online / Catering / My Rewards / Events
+        + spots            # Order online
+        + cater            # Feed the whole team
+        + rewards + "\n"  # Eat. Earn. Repeat.
+        + shop_phf + "\n" # Pono Hawaiian Foods best sellers
+        + shop_ado + "\n" # Adoboloco best sellers
         + "</main>\n")
 
-html = head + "</head>\n" + top + main + actionbar + rest
+html = head + "</head>\n" + top + live_btn + main + actionbar + rest
 html = html.replace("</body>", "<script>\n" + (HERE / "assets/anim.js").read_text() + "</script>\n</body>")
 (HERE / "index.html").write_text(html)
 print("wrote", HERE / "index.html", len(html), "bytes")

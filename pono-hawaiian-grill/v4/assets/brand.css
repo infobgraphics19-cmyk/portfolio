@@ -118,3 +118,76 @@ h3 { line-height: 1.12; }
   .wk__ico { display: none; }
   .wk__where { font-size: .68rem; }
 }
+
+/* =====================================================================
+   Round 2 (client review): no utility bar, less negative space,
+   Live events floater, product sections for the family brands.
+   ===================================================================== */
+
+/* ---------- tighter spacing ---------- */
+.hero { min-height: min(80svh, 820px); }
+.hero__inner { padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(36px, 4.5vw, 60px); }
+.hero__badge { margin-bottom: 20px; }
+.hero__lede { margin-top: 18px; margin-bottom: 26px; }
+.section { padding: clamp(48px, 6vw, 84px) 0; }
+.actions { padding: clamp(36px, 4.5vw, 60px) 0; }
+.spots-wrap { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(48px, 6vw, 84px); }
+.cater-teaser__grid { padding-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(48px, 6vw, 84px); }
+.shead { margin-bottom: 0; }
+.evs { margin-top: clamp(22px, 3vw, 34px); }
+
+/* ---------- Live events floater ---------- */
+.live-fab {
+  position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right, 0px));
+  top: calc(var(--header-h) + 14px);
+  display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px 11px 14px; border-radius: 999px;
+  background: #e63946; color: #fff; text-decoration: none;
+  font-family: var(--display); font-size: 1.05rem; letter-spacing: .04em; line-height: 1;
+  box-shadow: 0 12px 26px -10px rgba(230, 57, 70, .7);
+  animation: live-glow 2.4s ease-in-out infinite;
+}
+.live-fab:hover { background: #ff4d5a; animation-play-state: paused; }
+.live-fab__dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #fff; flex-shrink: 0; animation: live-blink 1.2s steps(2, jump-none) infinite; }
+.live-fab__dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #fff; opacity: 0; animation: live-ring 1.6s ease-out infinite; }
+@keyframes live-blink { 0% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes live-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes live-glow {
+  0%, 100% { box-shadow: 0 12px 26px -10px rgba(230, 57, 70, .7), 0 0 0 0 rgba(230, 57, 70, 0); }
+  50%      { box-shadow: 0 12px 26px -10px rgba(230, 57, 70, .7), 0 0 0 8px rgba(230, 57, 70, .25); }
+}
+
+/* ---------- family brand products ---------- */
+.brandshop .shead__aside .btn { margin-top: 14px; }
+.prods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: clamp(22px, 3vw, 34px); }
+.prod { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .5s cubic-bezier(.22, 1, .36, 1), border-color .3s; }
+.prod:hover { transform: translateY(-4px); border-color: rgba(178, 210, 51, .6); }
+.prod__img { display: block; background: #fff; aspect-ratio: 1; overflow: hidden; }
+.prod__img img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.prod:hover .prod__img img { transform: scale(1.05); }
+.prod__body { display: grid; gap: 4px; padding: 16px 18px 18px; }
+.prod__body b { font-family: var(--display); font-weight: 400; font-size: 1.2rem; letter-spacing: .02em; color: #fff; line-height: 1.15; }
+.prod__body > span:not(.prod__foot) { color: var(--muted); font-size: .88rem; }
+.prod__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.prod__foot em { font-style: normal; font-weight: 700; color: var(--lime); }
+.prod__go { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.prod__go .i { width: 14px; height: 14px; }
+
+@media (max-width: 1000px) {
+  .prods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .live-fab { top: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); padding: 9px 14px 9px 12px; font-size: .92rem; }
+  .prods { gap: 12px; }
+  .prod__body { padding: 12px 12px 14px; }
+  .prod__body b { font-size: 1.02rem; }
+  .prod__go { font-size: .7rem; }
+}
+
+/* mobile quick bar: four buttons, icon over label */
+.actionbar { background: rgba(33, 37, 41, .96); border: 1px solid var(--line); border-radius: 22px; padding: 6px; gap: 4px; }
+.actionbar a, .actionbar button {
+  flex: 1 1 0; min-width: 0; flex-direction: column; gap: 3px; padding: 8px 2px; border-radius: 16px;
+  font-family: var(--body); font-stretch: normal; font-weight: 600; font-size: .66rem; letter-spacing: .04em; color: #fff;
+}
+.actionbar .i { width: 18px; height: 18px; }
+.actionbar .is-primary { color: var(--ink); }

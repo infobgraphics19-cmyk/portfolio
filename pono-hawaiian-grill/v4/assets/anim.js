@@ -21,7 +21,8 @@
     [".cater-teaser__img, .cater-teaser__copy", "", true],
     [".app__phone", "", false],
     [".ev", "", true],
-    [".weekly", "", false]
+    [".weekly", "", false],
+    [".prod", "", true]
   ];
 
   var io = new IntersectionObserver(function (entries) {
