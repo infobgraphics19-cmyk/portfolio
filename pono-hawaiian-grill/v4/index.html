@@ -123,19 +123,19 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": "Tuesday",
       "opens": "11:00",
-      "closes": "21:30"
+      "closes": "21:00"
     },
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": "Wednesday",
       "opens": "11:00",
-      "closes": "21:30"
+      "closes": "21:00"
     },
     {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": "Thursday",
       "opens": "11:00",
-      "closes": "21:30"
+      "closes": "21:00"
     },
     {
       "@type": "OpeningHoursSpecification",
@@ -543,25 +543,61 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
   <div class="wrap">
     <div class="shead">
       <div><p class="kicker">Pono Hawaiian Foods</p><h2>Take Pono <span class="script">home</span></h2></div>
-      <div class="shead__aside"><p>Our furikake, chili crunch and crispy shallots, made for your rice bowls at home.</p><a class="btn btn--line btn--sm" href="https://ponohawaiianfoods.com" target="_blank" rel="noopener">Shop Pono Hawaiian Foods <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="shead__aside"><p>Furikake, chili crunch, crispy shallots and Pono merch, shipped to your door.</p><a class="btn btn--line btn--sm" href="https://ponohawaiianfoods.com" target="_blank" rel="noopener">Shop Pono Hawaiian Foods <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="prods">
-      <a class="prod" href="https://ponohawaiianfoods.com/products/pono-hawaiian-nori-komi-furikake-rice-seasoning" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/furikake.webp" alt="Nori Komi Furikake" width="600" height="600" loading="lazy"></span>
+    <div class="carousel" data-carousel>
+      <div class="prods" role="list" aria-label="Pono Hawaiian Foods products" tabindex="0">
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/pono-hawaiian-nori-komi-furikake-rice-seasoning" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-furikake.webp" alt="Nori Komi Furikake" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Nori Komi Furikake</b><span>Rice seasoning, 2.5oz</span><span class="prod__foot"><em>$8.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://ponohawaiianfoods.com/products/island-chili-crunch-6oz" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/crunch-spicy.webp" alt="Island Chili Crunch" width="600" height="600" loading="lazy"></span>
-        <span class="prod__body"><b>Island Chili Crunch</b><span>Spicy umami chili oil, 6oz</span><span class="prod__foot"><em>$9.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/island-chili-crunch-6oz" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-crunch-spicy.webp" alt="Island Chili Crunch (Spicy)" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Island Chili Crunch (Spicy)</b><span>Umami chili oil crunch, 6oz</span><span class="prod__foot"><em>$9.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://ponohawaiianfoods.com/products/island-crispy-seasoned-shallots" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/shallots.webp" alt="Island Crispy Shallots" width="600" height="600" loading="lazy"></span>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/island-chili-crunch-mild-6oz" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-crunch-mild.webp" alt="Island Chili Crunch (Mild)" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Island Chili Crunch (Mild)</b><span>Umami chili oil crunch, 6oz</span><span class="prod__foot"><em>$9.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/island-crispy-seasoned-shallots" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-shallots.webp" alt="Island Crispy Shallots" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Island Crispy Shallots</b><span>Plant-based crunchy topping</span><span class="prod__foot"><em>$8.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://ponohawaiianfoods.com/products/coming-soon-new-nori-goma-furikake-no-msg-non-gmo-japanese-umami-topping-4-5oz" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/goma.webp" alt="Nori Goma Furikake" width="600" height="600" loading="lazy"></span>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/coming-soon-new-nori-goma-furikake-no-msg-non-gmo-japanese-umami-topping-4-5oz" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-goma.webp" alt="Nori Goma Furikake" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Nori Goma Furikake</b><span>Sesame rice seasoning, no MSG</span><span class="prod__foot"><em>$10.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/island-variety-pack-nori-komi-furikake-nori-goma-furikake-island-crispy-seasoned-shallots-island-chili-crunch-spicy-mild" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-variety.webp" alt="Island Variety Pack" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Island Variety Pack</b><span>Furikake, crunch &amp; shallots</span><span class="prod__foot"><em>$32.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/6-pack-island-chili-crunch-bundle-umami-crunchy-chili-crunch-mix-and-match-plus-free-limited-time-shipping" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-crunch-6pack.webp" alt="Chili Crunch 6 Pack" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Chili Crunch 6 Pack</b><span>Mix &amp; match bundle</span><span class="prod__foot"><em>$39.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/pono-hawaiian-nori-komi-furikake" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-furikake-2pack.webp" alt="Furikake Two Pack" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Furikake Two Pack</b><span>2 &times; 2.5oz Nori Komi</span><span class="prod__foot"><em>$13.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/furikake-seasoning" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-furikake-1lb.webp" alt="Furikake 1lb Bulk" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Furikake 1lb Bulk</b><span>Nori Komi, bulk size</span><span class="prod__foot"><em>$29.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/make-shaka-fitted-tee" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-shaka-tee.webp" alt="Make Shaka Tee" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Make Shaka Tee</b><span>Fitted cotton/poly tee</span><span class="prod__foot"><em>$28.00</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/aloha-always-crewneck-sweatshirt" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-aloha-crewneck.webp" alt="Aloha Always Crewneck" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Aloha Always Crewneck</b><span>Unisex sweatshirt</span><span class="prod__foot"><em>$45.00</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://ponohawaiianfoods.com/products/pono-hawaiian-travel-mug" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/phf-mug.webp" alt="Pono Travel Mug" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Pono Travel Mug</b><span>Stainless travel mug</span><span class="prod__foot"><em>$19.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      </div>
+      <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous products" data-dir="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next products" data-dir="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -572,23 +608,59 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
       <div><p class="kicker">Adoboloco hot sauce</p><h2>Bring the <span class="script">heat</span></h2></div>
       <div class="shead__aside"><p>Maui-made hot sauces and Hawaiian barbecue from our sister brand, as seen on Hot Ones.</p><a class="btn btn--line btn--sm" href="https://adoboloco.com" target="_blank" rel="noopener">Shop Adoboloco <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-    <div class="prods">
-      <a class="prod" href="https://adoboloco.com/shop/kolohekid-ghost-pepper-hawaiian-hotsauce/" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/kolohe.webp" alt="Kolohe Kid" width="600" height="600" loading="lazy"></span>
+    <div class="carousel" data-carousel>
+      <div class="prods" role="list" aria-label="Adoboloco hot sauce products" tabindex="0">
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/hamajang/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-hamajang.webp" alt="Hamajang" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Hamajang</b><span>Smoky ghost &amp; habanero hot sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/kolohekid-ghost-pepper-hawaiian-hotsauce/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-kolohekid.webp" alt="Kolohe Kid" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Kolohe Kid</b><span>Ghost pepper hot sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://adoboloco.com/shop/pineapple-habanero-hot-sauce/" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/pineapple.webp" alt="Pineapple Habanero" width="600" height="600" loading="lazy"></span>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/pineapple-habanero-hot-sauce/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-pineapple.webp" alt="Pineapple Habanero" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Pineapple Habanero</b><span>Sweet heat pepper sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://adoboloco.com/shop/guava-hawaiian-barbecue/" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/guava.webp" alt="Guava Hawaiian Barbecue" width="600" height="600" loading="lazy"></span>
-        <span class="prod__body"><b>Guava Hawaiian Barbecue</b><span>For dipping, glazing &amp; grilling</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/maui-nokaoi-trinidad-moruga-scorpion-sauce/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-maui.webp" alt="Maui No Ka Oi" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Maui No Ka Oi</b><span>Trinidad scorpion hot sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
-      <a class="prod" href="https://adoboloco.com/shop/garlic-gurl-sriracha-green/" target="_blank" rel="noopener">
-        <span class="prod__img"><img src="assets/products/garlic.webp" alt="Garlic Gurl Sriracha" width="600" height="600" loading="lazy"></span>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/fiyafiya/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-fiyafiya.webp" alt="Fiya! Fiya!" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Fiya! Fiya!</b><span>Scorching heat, big flavor</span><span class="prod__foot"><em>$16.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/island-wings/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-island-wings.webp" alt="Island Wings" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Island Wings</b><span>Roasted pineapple &amp; hot honey</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/jalapeno-chico-taco-sauce/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-jalapeno-chico.webp" alt="Jalape&ntilde;o Chico" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Jalape&ntilde;o Chico</b><span>Smoked jalape&ntilde;o taco sauce</span><span class="prod__foot"><em>$14.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/garlic-gurl-sriracha-green/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-garlic-gurl.webp" alt="Garlic Gurl Sriracha" width="600" height="600" loading="lazy"></span>
         <span class="prod__body"><b>Garlic Gurl Sriracha</b><span>Green garlic sriracha</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
       </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/guava-hawaiian-barbecue/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-guava-bbq.webp" alt="Guava Hawaiian Barbecue" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Guava Hawaiian Barbecue</b><span>For dipping, glazing &amp; grilling</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/pineapple-hawaiian-barbecue/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-pineapple-bbq.webp" alt="Pineapple Hawaiian Barbecue" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Pineapple Hawaiian Barbecue</b><span>Sweet island barbecue sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/calamansi-hawaiian-barbecue/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-calamansi-bbq.webp" alt="Calamansi Hawaiian Barbecue" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Calamansi Hawaiian Barbecue</b><span>Bright citrus barbecue sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      <a class="prod" role="listitem" href="https://adoboloco.com/shop/bodega-super-secret-sandwich-sauce/" target="_blank" rel="noopener">
+        <span class="prod__img"><img src="assets/products/ado-bodega.webp" alt="Bodega Secret Sauce" width="600" height="600" loading="lazy"></span>
+        <span class="prod__body"><b>Bodega Secret Sauce</b><span>Super secret sandwich sauce</span><span class="prod__foot"><em>$12.99</em><span class="prod__go">Shop <svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></span>
+      </a>
+      </div>
+      <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous products" data-dir="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next products" data-dir="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -654,7 +726,7 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
         <h3><a href="../santa-cruz.html">Downtown Santa Cruz</a></h3>
         <address>120 Union Street<br>Santa Cruz, CA 95060</address>
         <p><a href="tel:+18316217448">(831) 621-7448</a><br><a href="mailto:dtsc@ponohawaiiangrill.com">dtsc@ponohawaiiangrill.com</a></p>
-        <table class="hours hours--footer"><tr data-day="1"><th scope="row">Mon</th><td>Closed</td></tr><tr data-day="2"><th scope="row">Tue</th><td>11am – 9:30pm</td></tr><tr data-day="3"><th scope="row">Wed</th><td>11am – 9:30pm</td></tr><tr data-day="4"><th scope="row">Thu</th><td>11am – 9:30pm</td></tr><tr data-day="5"><th scope="row">Fri</th><td>11am – 10pm</td></tr><tr data-day="6"><th scope="row">Sat</th><td>11am – 10pm</td></tr><tr data-day="0"><th scope="row">Sun</th><td>11am – 9pm</td></tr></table>
+        <table class="hours hours--footer"><tr data-day="1"><th scope="row">Mon</th><td>Closed</td></tr><tr data-day="2"><th scope="row">Tue</th><td>11am – 9pm</td></tr><tr data-day="3"><th scope="row">Wed</th><td>11am – 9pm</td></tr><tr data-day="4"><th scope="row">Thu</th><td>11am – 9pm</td></tr><tr data-day="5"><th scope="row">Fri</th><td>11am – 10pm</td></tr><tr data-day="6"><th scope="row">Sat</th><td>11am – 10pm</td></tr><tr data-day="0"><th scope="row">Sun</th><td>11am – 9pm</td></tr></table>
       </div>
       <div class="footer__loc">
         <h3><a href="../capitola.html">Capitola Kitchen & Tap</a></h3>
@@ -683,7 +755,7 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
     </div>
   </div>
 </footer>
-<script type="application/json" id="pono-locations">{"dtsc": {"name": "Downtown Santa Cruz", "short": "Downtown", "street": "120 Union Street", "order": "https://order.toasttab.com/online/pono-hawaiian-grill-120-union-street", "url": "../santa-cruz.html", "phone": "(831) 621-7448", "tel": "+18316217448", "hours": [["11:00", "21:00"], null, ["11:00", "21:30"], ["11:00", "21:30"], ["11:00", "21:30"], ["11:00", "22:00"], ["11:00", "22:00"]]}, "cap": {"name": "Capitola Kitchen & Tap", "short": "Capitola", "street": "3744 Capitola Road", "order": "https://order.toasttab.com/online/pono-hawaiian-kitchen-and-tap-capitola-3744-capitola-rd", "url": "../capitola.html", "phone": "(831) 476-7458", "tel": "+18314767458", "hours": [["11:30", "20:00"], ["11:30", "21:00"], null, ["11:30", "21:00"], ["11:30", "21:00"], ["11:30", "21:00"], ["11:30", "21:00"]]}}</script>
+<script type="application/json" id="pono-locations">{"dtsc": {"name": "Downtown Santa Cruz", "short": "Downtown", "street": "120 Union Street", "order": "https://order.toasttab.com/online/pono-hawaiian-grill-120-union-street", "url": "../santa-cruz.html", "phone": "(831) 621-7448", "tel": "+18316217448", "hours": [["11:00", "21:00"], null, ["11:00", "21:00"], ["11:00", "21:00"], ["11:00", "21:00"], ["11:00", "22:00"], ["11:00", "22:00"]]}, "cap": {"name": "Capitola Kitchen & Tap", "short": "Capitola", "street": "3744 Capitola Road", "order": "https://order.toasttab.com/online/pono-hawaiian-kitchen-and-tap-capitola-3744-capitola-rd", "url": "../capitola.html", "phone": "(831) 476-7458", "tel": "+18314767458", "hours": [["11:30", "20:00"], ["11:30", "21:00"], null, ["11:30", "21:00"], ["11:30", "21:00"], ["11:30", "21:00"], ["11:30", "21:00"]]}}</script>
 <script src="assets/main.js" defer></script>
 <script>
 /* Pono v3-dark motion layer: scroll reveals, CTA pulses, count-ups. */
@@ -710,7 +782,7 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
     [".app__phone", "", false],
     [".ev", "", true],
     [".weekly", "", false],
-    [".prod", "", true]
+    [".carousel", "", false]
   ];
 
   var io = new IntersectionObserver(function (entries) {
@@ -750,6 +822,42 @@ html.anim .rcard-wrap:not(.is-in) .rcard__bar > i { transform: scaleX(0); }
     });
   }, { threshold: 0.6 });
   document.querySelectorAll(".proof__grid strong").forEach(function (s) { cio.observe(s); });
+})();
+
+/* Pono v4 product carousels: native scroll-snap track with prev/next buttons.
+   Swipe and trackpad scrolling work on their own; buttons and arrow keys move by one card. */
+(function () {
+  document.querySelectorAll("[data-carousel]").forEach(function (c) {
+    var track = c.querySelector(".prods");
+    var prev = c.querySelector(".carousel__btn--prev");
+    var next = c.querySelector(".carousel__btn--next");
+    if (!track || !prev || !next) return;
+
+    function step() {
+      var card = track.querySelector(".prod");
+      if (!card) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+    function move(dir) {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      if (dir > 0 && track.scrollLeft >= max) track.scrollTo({ left: 0, behavior: "smooth" });
+      else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: max, behavior: "smooth" });
+      else track.scrollBy({ left: dir * step(), behavior: "smooth" });
+    }
+    function sync() {
+      var fits = track.scrollWidth <= track.clientWidth + 2;
+      c.classList.toggle("carousel--static", fits);
+    }
+    prev.addEventListener("click", function () { move(-1); });
+    next.addEventListener("click", function () { move(1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+    });
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
+  });
 })();
 </script>
 </body>

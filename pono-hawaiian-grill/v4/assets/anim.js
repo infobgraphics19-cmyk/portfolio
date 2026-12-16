@@ -22,7 +22,7 @@
     [".app__phone", "", false],
     [".ev", "", true],
     [".weekly", "", false],
-    [".prod", "", true]
+    [".carousel", "", false]
   ];
 
   var io = new IntersectionObserver(function (entries) {
