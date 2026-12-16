@@ -294,7 +294,7 @@ shop_ado = shop_section("adoboloco", "bg-a", "Adoboloco hot sauce", "Bring the <
 
 # floating "Live events" button (top right, under the header)
 live_btn = (f'<a class="live-fab" href="#events" aria-label="Live events this week">'
-            f'<span class="live-fab__dot" aria-hidden="true"></span><span>Live events</span></a>\n')
+            f'<span class="live-fab__dot" aria-hidden="true"></span><span class="live-fab__txt">Live events</span></a>\n')
 
 
 main = ("<main id=\"main\">\n\n" + hero   # Maui-style grindz

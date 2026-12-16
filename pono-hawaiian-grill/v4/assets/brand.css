@@ -226,3 +226,20 @@ h1, h2, h3, h4, .script, .brand__word, .spot__town, .spot__greet, .price-strip s
   text-transform: uppercase;
 }
 .brand__word small { text-transform: none; }
+
+/* Live events: collapsed to a "recording" dot; the label slides out on hover/focus */
+.live-fab {
+  gap: 0; padding: 0 16px; height: 50px; min-width: 50px; justify-content: center;
+  background: rgba(33, 37, 41, .94); border: 2px solid #e63946; color: #fff;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .35s ease, gap .35s ease, padding .35s ease;
+}
+.live-fab__dot { width: 14px; height: 14px; background: #e63946; animation: rec-blink 1.4s ease-in-out infinite; }
+.live-fab__dot::after { inset: -6px; border-color: #e63946; animation: live-ring 1.4s ease-out infinite; }
+@keyframes rec-blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.85); } }
+.live-fab__txt { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .4s cubic-bezier(.22, 1, .36, 1), opacity .25s ease; }
+.live-fab:hover, .live-fab:focus-visible { background: #e63946; gap: 10px; padding: 0 20px 0 16px; }
+.live-fab:hover .live-fab__dot, .live-fab:focus-visible .live-fab__dot { background: #fff; }
+.live-fab:hover .live-fab__dot::after, .live-fab:focus-visible .live-fab__dot::after { border-color: #fff; }
+.live-fab:hover .live-fab__txt, .live-fab:focus-visible .live-fab__txt { max-width: 140px; opacity: 1; }
+@media (max-width: 600px) { .live-fab { height: 46px; min-width: 46px; padding: 0 14px; } }
