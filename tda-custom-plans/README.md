@@ -1,8 +1,9 @@
-# TDA Custom Plans (v2.1)
+# TDA Custom Plans (v3.0)
 
 WordPress plugin for thedriveracademy.ca: plan pricing table, Stripe Checkout,
 account creation + welcome email, LearnPress quiz assignment by licence class,
-per-user quiz visibility, and plan-expiry reminders.
+per-user quiz visibility, plan-expiry reminders, a 10-minute WELCOME20 offer popup
+and a custom LearnPress profile menu. Shortcodes: `[tda_plans]`, `[tda_my_quizzes]`.
 
 ## Install / update
 1. Add to `wp-config.php` (keys are no longer stored in the plugin):
@@ -20,14 +21,23 @@ per-user quiz visibility, and plan-expiry reminders.
 ## Where to change things
 | What | File |
 |---|---|
-| Prices, discounts (27% / 20% early bird), plan names | `plans-config.php` |
-| Vehicle → classes, class → quiz IDs (AB + BC) | `quiz-mapping.php` |
+| Prices, 27% discount, WELCOME20 code / % / minutes, plans, classes per province | `plans-config.php` |
+| Welcome popup, leads table `wp_tda_leads`, code email | `welcome-offer.php` |
+| Profile menu (My Courses > Learning Material > Quizzes > Orders > Settings > Logout) | `profile-menu.php` |
+| Class → quiz IDs (AB + BC) | `quiz-mapping.php` |
 | Welcome + reminder emails | `email-template.php` |
 | Reminder timing (2 days) | `expiry-reminder.php` (`TDA_REMINDER_DAYS_BEFORE`) |
 | Hide instructor / unassigned quizzes, course page redirect | `course-visibility.php` |
 | "My Practice Tests" page `[tda_my_quizzes]`, profile expiry date | `my-quizzes.php` |
 
-Vehicle is stored as `car`, `bike`, `truck`; the frontend shows Car, Motorcycle, Commercial.
+Customers buy one class per purchase (Class 8 only in British Columbia; Commercial = 1–4).
+The class is stored in `license_class`; vehicle is still stored as `car`, `bike`, `truck`.
+Purchases made before v3.0 (no class) keep their old bundle (car = 5+7, bike = 6+8, truck = 1–4).
+
+## Welcome offer
+Logged-out visitors see a popup once (30-day cookie). After they submit an email, the code
+`WELCOME20` is emailed and is valid for **10 minutes from that moment**, once, for that email
+only (checked on the server at checkout). Turn it off with `TDA_WELCOME_DISCOUNT` = 0.
 
 ## My Practice Tests page
 A page **My Practice Tests** (`/my-practice-tests/`) with `[tda_my_quizzes]` is created

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TDA Custom Plans
- * Description: Custom plan system (24h trial, 9, 30, 90 days) with Stripe Checkout, LearnPress quiz assignment and expiry reminders.
- * Version: 2.1.1
+ * Description: Custom plan system (9, 30, 90 days) with Stripe Checkout, welcome discount popup, LearnPress class quizzes and expiry reminders.
+ * Version: 3.0
  * Author: Kishan
  */
 
@@ -11,8 +11,8 @@ if (!defined('ABSPATH')) exit;
 /* -----------------------------
  * Constants
  * ----------------------------- */
-define('TDA_PLANS_VERSION', '2.1.1');
-define('TDA_PLANS_DB_VERSION', '2.1');
+define('TDA_PLANS_VERSION', '3.0');
+define('TDA_PLANS_DB_VERSION', '3.0');
 define('TDA_PLANS_URL', plugin_dir_url(__FILE__));
 define('TDA_PLANS_PATH', plugin_dir_path(__FILE__));
 
@@ -32,6 +32,8 @@ require_once TDA_PLANS_PATH . 'email-template.php';
 require_once TDA_PLANS_PATH . 'expiry-reminder.php';
 require_once TDA_PLANS_PATH . 'course-visibility.php';
 require_once TDA_PLANS_PATH . 'my-quizzes.php';
+require_once TDA_PLANS_PATH . 'welcome-offer.php';
+require_once TDA_PLANS_PATH . 'profile-menu.php';
 
 function tda_load_stripe() {
     if (!defined('TDA_STRIPE_SECRET') || !TDA_STRIPE_SECRET) {
@@ -61,6 +63,8 @@ add_action('wp_enqueue_scripts', function () {
         'ajax_url'     => admin_url('admin-ajax.php'),
         'nonce'        => wp_create_nonce('tda_plans_nonce'),
         'my_tests_url' => tda_get_my_quizzes_page_url(),
+        'plans_url'    => tda_get_plans_page_url(),
+        'offer'        => tda_get_offer_js_config(),
     ]);
 });
 
@@ -99,6 +103,8 @@ function tda_create_payment_table() {
         plan_price DECIMAL(10,2) NOT NULL,
         province VARCHAR(100) NULL,
         vehicle_type VARCHAR(50) NULL,
+        license_class TINYINT UNSIGNED NULL,
+        discount_code VARCHAR(50) NULL,
         payment_status VARCHAR(20) DEFAULT 'pending',
         payment_gateway VARCHAR(50) DEFAULT 'stripe',
         transaction_id VARCHAR(190) NULL,
@@ -115,6 +121,19 @@ function tda_create_payment_table() {
 
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     dbDelta($sql);
+
+    // Emails captured by the welcome-offer popup.
+    $leads = $wpdb->prefix . 'tda_leads';
+    dbDelta("CREATE TABLE $leads (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        email VARCHAR(190) NOT NULL,
+        created_at DATETIME NOT NULL,
+        expires_at DATETIME NOT NULL,
+        used_payment_id BIGINT UNSIGNED NULL,
+        PRIMARY KEY  (id),
+        UNIQUE KEY email (email)
+    ) $charset_collate;");
+
     update_option('tda_plans_db_version', TDA_PLANS_DB_VERSION);
 }
 
@@ -147,8 +166,10 @@ function tda_start_checkout() {
 
     $plan_key = sanitize_key(wp_unslash($_POST['plan'] ?? ''));
     $province = sanitize_key(wp_unslash($_POST['province'] ?? ''));
-    $vehicle  = sanitize_key(wp_unslash($_POST['vehicle'] ?? ''));
+    $group    = sanitize_key(wp_unslash($_POST['group'] ?? ''));
+    $class    = absint($_POST['class'] ?? 0);
     $email    = sanitize_email(wp_unslash($_POST['email'] ?? ''));
+    $code     = strtoupper(trim(sanitize_text_field(wp_unslash($_POST['code'] ?? ''))));
 
     // Logged-in users always buy for their own account.
     $user_id = get_current_user_id();
@@ -156,20 +177,30 @@ function tda_start_checkout() {
         $email = wp_get_current_user()->user_email;
     }
 
-    if (!in_array($vehicle, ['car', 'bike', 'truck'], true)) {
-        wp_send_json_error('Please select a vehicle.');
-    }
     if (!in_array($province, tda_get_provinces(), true)) {
         wp_send_json_error('Please select a province.');
+    }
+    if (!in_array($class, tda_get_group_classes($group, $province), true)) {
+        wp_send_json_error('Please select a class.');
     }
     if (!is_email($email)) {
         wp_send_json_error('Please enter a valid email address.');
     }
-    if (!tda_province_is_ready($province, $vehicle)) {
-        wp_send_json_error('Plans for ' . tda_province_label($province) . ' are not available yet.');
+    if (!tda_province_is_ready($province, $class)) {
+        wp_send_json_error('Class ' . $class . ' for ' . tda_province_label($province) . ' is not available yet.');
     }
 
-    $pricing = tda_get_plan_pricing($plan_key, tda_price_group_for_vehicle($vehicle));
+    $with_code = false;
+    if ($code !== '') {
+        $check = tda_check_welcome_code($code, $email);
+        if (!$check['valid']) {
+            wp_send_json_error($check['message']);
+        }
+        $with_code = true;
+    }
+
+    $vehicle = tda_vehicle_for_class($class);
+    $pricing = tda_get_plan_pricing($plan_key, $group, $with_code);
     if (!$pricing) {
         wp_send_json_error('Invalid plan.');
     }
@@ -188,6 +219,8 @@ function tda_start_checkout() {
         'plan_price'     => $pricing['final_cents'] / 100,
         'province'       => $province,
         'vehicle_type'   => $vehicle,
+        'license_class'  => $class,
+        'discount_code'  => $with_code ? TDA_WELCOME_CODE : null,
         'payment_status' => 'pending',
         'created_at'     => current_time('mysql'),
     ];
@@ -218,8 +251,8 @@ function tda_start_checkout() {
                     'currency'     => TDA_CURRENCY,
                     'product_data' => [
                         'name'        => $plan['name'] . ' – ' . $plan['duration'],
-                        'description' => tda_province_label($province) . ' · ' . tda_vehicle_label($vehicle)
-                            . ' (' . tda_classes_label($vehicle) . ')',
+                        'description' => tda_province_label($province) . ' · Class ' . $class
+                            . ($with_code ? ' · ' . TDA_WELCOME_CODE . ' applied' : ''),
                     ],
                     'unit_amount'  => $pricing['final_cents'],
                 ],
@@ -346,15 +379,17 @@ function tda_complete_payment($payment_id, $transaction_id) {
 
     $payment = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id = %d", $payment_id));
 
-    // 2. Expiry. Renewal of the same province+vehicle continues from the current end date.
+    // 2. Expiry. Renewal of the same province + class continues from the current end date.
     $current_end = $wpdb->get_var(
         $wpdb->prepare(
             "SELECT MAX(expires_at) FROM {$table}
              WHERE user_id = %d AND province = %s AND vehicle_type = %s
+               AND COALESCE(license_class, 0) = %d
                AND payment_status = 'paid' AND id <> %d",
             $user_id,
             $payment->province,
             $payment->vehicle_type,
+            (int) $payment->license_class,
             $payment_id
         )
     );
@@ -364,6 +399,11 @@ function tda_complete_payment($payment_id, $transaction_id) {
     $wpdb->update($table, ['expires_at' => $expires_at], ['id' => $payment_id]);
     $payment->expires_at = $expires_at;
     tda_flush_grant_cache($user_id);
+
+    // Welcome code is single use.
+    if (!empty($payment->discount_code)) {
+        tda_mark_welcome_code_used($payment->email, $payment_id);
+    }
 
     // 3. LearnPress course + quizzes
     tda_assign_learnpress_items_after_payment($user_id, $payment);

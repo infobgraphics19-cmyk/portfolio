@@ -55,7 +55,7 @@ function tda_send_payment_success_email($payment_id) {
     $end_date   = tda_format_gmt_date($payment->expires_at);
     $province   = tda_province_label($payment->province);
     $vehicle    = tda_vehicle_label($payment->vehicle_type);
-    $classes    = tda_classes_label($payment->vehicle_type);
+    $classes    = tda_grant_classes_label($payment);
     $plan_label = tda_plan_label_from_days($payment->plan_days);
 
     $login_url       = tda_get_my_quizzes_page_url();
@@ -134,7 +134,7 @@ function tda_send_expiry_reminder_email($payment) {
     $plan_label = tda_plan_label_from_days($payment->plan_days);
     $province   = tda_province_label($payment->province);
     $vehicle    = tda_vehicle_label($payment->vehicle_type);
-    $classes    = tda_classes_label($payment->vehicle_type);
+    $classes    = tda_grant_classes_label($payment);
     $renew_url  = tda_get_plans_page_url();
 
     $subject = 'Your Canada Driving Quiz Plan Expires in 2 Days';

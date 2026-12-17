@@ -24,8 +24,8 @@ function tda_run_expiry_reminders() {
 
     /*
      * - paid, not reminded yet, expiring inside the window
-     * - plan longer than the reminder window (no reminder for the 24h trial)
-     * - not already renewed (no later paid row for same user/province/vehicle)
+     * - plan longer than the reminder window (skips old 24h trial rows)
+     * - not already renewed (no later paid row for same user/province/class)
      */
     $rows = $wpdb->get_results(
         $wpdb->prepare(
@@ -41,6 +41,7 @@ function tda_run_expiry_reminders() {
                    WHERE p2.user_id = p.user_id
                      AND p2.province = p.province
                      AND p2.vehicle_type = p.vehicle_type
+                     AND COALESCE(p2.license_class, 0) = COALESCE(p.license_class, 0)
                      AND p2.payment_status = 'paid'
                      AND p2.expires_at > p.expires_at
                )

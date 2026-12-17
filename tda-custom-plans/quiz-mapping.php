@@ -71,6 +71,37 @@ function tda_get_quiz_ids_for($province, $vehicle) {
     return array_values(array_unique(array_map('intval', $ids)));
 }
 
+/** Quiz IDs for one licence class in a province. */
+function tda_get_quiz_ids_for_class($province, $class) {
+    $map = tda_get_class_quiz_map();
+    return array_values(array_map('intval', $map[strtolower((string) $province)][(int) $class] ?? []));
+}
+
+/**
+ * Classes a payment row grants: the class the user picked (new purchases),
+ * or the vehicle bundle for older purchases (car = 5+7, etc.).
+ */
+function tda_get_grant_classes($row) {
+    if (!empty($row->license_class)) return [(int) $row->license_class];
+    return tda_get_classes_for_vehicle($row->vehicle_type ?? '');
+}
+
+/** Quiz IDs a payment row grants. */
+function tda_get_quiz_ids_for_grant($row) {
+    $ids = [];
+    foreach (tda_get_grant_classes($row) as $class) {
+        $ids = array_merge($ids, tda_get_quiz_ids_for_class($row->province, $class));
+    }
+    return array_values(array_unique($ids));
+}
+
+/** "Class 5" / "Class 5, Class 7" for a payment row. */
+function tda_grant_classes_label($row) {
+    $classes = tda_get_grant_classes($row);
+    if (!$classes) return 'N/A';
+    return implode(', ', array_map(function ($c) { return 'Class ' . $c; }, $classes));
+}
+
 /** Every quiz ID that this plugin manages (all provinces, all classes). */
 function tda_get_all_mapped_quiz_ids() {
     static $all = null;
@@ -135,8 +166,8 @@ function tda_get_managed_course_ids() {
  * Province has quizzes AND a course we can enroll into.
  * Used to refuse checkout for a province we can't deliver.
  */
-function tda_province_is_ready($province, $vehicle) {
-    foreach (tda_get_quiz_ids_for($province, $vehicle) as $quiz_id) {
+function tda_province_is_ready($province, $class) {
+    foreach (tda_get_quiz_ids_for_class($province, $class) as $quiz_id) {
         if (tda_get_course_of_quiz($quiz_id)) return true;
     }
     $course_map = tda_get_course_map();
@@ -198,7 +229,7 @@ function tda_get_latest_grant($user_id) {
 function tda_get_allowed_quiz_ids($user_id) {
     $ids = [];
     foreach (tda_get_active_grants($user_id) as $grant) {
-        $ids = array_merge($ids, tda_get_quiz_ids_for($grant->province, $grant->vehicle_type));
+        $ids = array_merge($ids, tda_get_quiz_ids_for_grant($grant));
     }
     return array_values(array_unique($ids));
 }
@@ -228,11 +259,11 @@ function tda_assign_learnpress_items_after_payment($user_id, $payment) {
 
     $user_id  = (int) $user_id;
     $province = strtolower($payment->province);
-    $vehicle  = strtolower($payment->vehicle_type);
-    $quiz_ids = tda_get_quiz_ids_for($province, $vehicle);
+    $label    = tda_grant_classes_label($payment);
+    $quiz_ids = tda_get_quiz_ids_for_grant($payment);
 
     if (!$quiz_ids) {
-        error_log("TDA: No quiz mapping for {$province} / {$vehicle}");
+        error_log("TDA: No quiz mapping for {$province} / {$label}");
         return;
     }
 
@@ -319,5 +350,5 @@ function tda_assign_learnpress_items_after_payment($user_id, $payment) {
         }
     }
 
-    error_log("TDA: LearnPress quizzes assigned for user {$user_id} ({$province}/{$vehicle})");
+    error_log("TDA: LearnPress quizzes assigned for user {$user_id} ({$province}/{$label})");
 }

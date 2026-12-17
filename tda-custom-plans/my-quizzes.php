@@ -115,16 +115,16 @@ function tda_render_my_quizzes() {
     // One block per province + vehicle (a user may hold several plans).
     $seen = [];
     foreach ($grants as $grant) {
-        $key = $grant->province . '|' . $grant->vehicle_type;
+        $key = $grant->province . '|' . $grant->vehicle_type . '|' . (int) $grant->license_class;
         if (isset($seen[$key])) continue;   // grants are ordered by expiry DESC: first = latest end
         $seen[$key] = true;
 
         $map     = tda_get_class_quiz_map()[$grant->province] ?? [];
-        $classes = tda_get_classes_for_vehicle($grant->vehicle_type);
+        $classes = tda_get_grant_classes($grant);
         ?>
         <section class="tda-myq-plan">
             <header class="tda-myq-plan-head">
-                <h2><?php echo esc_html(tda_province_label($grant->province) . ' – ' . tda_vehicle_label($grant->vehicle_type)); ?></h2>
+                <h2><?php echo esc_html(tda_province_label($grant->province) . ' – ' . tda_grant_classes_label($grant)); ?></h2>
                 <p>
                     <?php echo esc_html(tda_plan_label_from_days($grant->plan_days)); ?> ·
                     Valid until <strong><?php echo esc_html(tda_format_gmt_date($grant->expires_at, 'd M Y, g:i A')); ?></strong>
